@@ -3,122 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chapter 7 — General Insurance Study App</title>
+<title>General Insurance — Chapters 7, 8 & 9 Study App</title>
 <style>
 :root{
-  --bg:#0f172a; --panel:#1e293b; --panel2:#273449; --text:#e2e8f0;
-  --muted:#94a3b8; --accent:#38bdf8; --accent2:#0ea5e9;
-  --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --border:#334155;
+  --bg:#0b1220;--panel:#16233a;--panel2:#1e2f4a;--text:#e6edf7;--muted:#93a4bf;
+  --accent:#38bdf8;--accent2:#0ea5e9;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;
+  --violet:#a78bfa;--pink:#f472b6;--border:#2a3b58;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
-  background:linear-gradient(160deg,#0f172a,#111827 60%,#0b1220);
-  color:var(--text); min-height:100vh; padding:16px;
+  background:radial-gradient(1200px 600px at 10% -10%,#12305a 0%,transparent 55%),
+             radial-gradient(1000px 500px at 100% 0%,#1a1440 0%,transparent 50%),var(--bg);
+  color:var(--text);min-height:100vh;padding:16px;
 }
 header{
-  max-width:1100px;margin:0 auto 20px;padding:20px;
-  background:linear-gradient(135deg,#1e293b,#0f172a);
-  border:1px solid var(--border);border-radius:16px;
-  display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  max-width:1180px;margin:0 auto 16px;padding:20px 22px;
+  background:linear-gradient(135deg,rgba(30,47,74,.95),rgba(16,29,48,.95));
+  border:1px solid var(--border);border-radius:18px;display:flex;flex-wrap:wrap;
+  gap:16px;align-items:center;justify-content:space-between;
+  box-shadow:0 18px 40px -20px rgba(0,0,0,.8);
 }
-header h1{font-size:1.25rem;font-weight:700;letter-spacing:.3px}
-header h1 span{color:var(--accent)}
-.sub{font-size:.78rem;color:var(--muted);margin-top:3px}
-.progress-wrap{flex:1;min-width:200px;max-width:340px}
-.bar{height:9px;background:#0b1220;border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+header h1{font-size:1.2rem;font-weight:800;letter-spacing:.2px}
+header h1 span{background:linear-gradient(90deg,var(--accent),var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:.76rem;color:var(--muted);margin-top:4px}
+.progress-wrap{flex:1;min-width:220px;max-width:360px}
+.bar{height:10px;background:#0a1626;border-radius:99px;overflow:hidden;border:1px solid var(--border)}
 .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .4s ease}
-.progress-txt{font-size:.75rem;color:var(--muted);margin-top:5px;text-align:right}
-
-nav{
-  max-width:1100px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:8px;
-}
+.progress-txt{font-size:.72rem;color:var(--muted);margin-top:6px;text-align:right}
+nav{max-width:1180px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:8px}
 nav button{
-  flex:1 1 auto;min-width:120px;padding:11px 14px;font-size:.82rem;font-weight:600;
+  flex:1 1 auto;min-width:108px;padding:11px 12px;font-size:.76rem;font-weight:700;
   background:var(--panel);color:var(--text);border:1px solid var(--border);
-  border-radius:10px;cursor:pointer;transition:.18s;
+  border-radius:11px;cursor:pointer;transition:.18s;
 }
-nav button:hover{background:var(--panel2);border-color:var(--accent)}
-nav button.active{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#03212f;border-color:transparent}
-
-main{max-width:1100px;margin:0 auto}
+nav button:hover{background:var(--panel2);border-color:var(--accent);transform:translateY(-1px)}
+nav button.active{background:linear-gradient(135deg,var(--accent2),var(--violet));color:#04121f;border-color:transparent}
+main{max-width:1180px;margin:0 auto}
 .view{display:none;animation:fade .25s ease}
 .view.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .card{
-  background:var(--panel);border:1px solid var(--border);border-radius:14px;
-  padding:18px 20px;margin-bottom:14px;
+  background:linear-gradient(180deg,rgba(30,47,74,.9),rgba(22,35,58,.9));
+  border:1px solid var(--border);border-radius:16px;padding:20px 22px;margin-bottom:14px;
+  box-shadow:0 10px 30px -22px rgba(0,0,0,.9);
 }
-.card h2{font-size:1rem;color:var(--accent);margin-bottom:10px;letter-spacing:.4px}
-.card h3{font-size:.9rem;color:var(--amber);margin:14px 0 8px}
-.card p,.card li{font-size:.86rem;line-height:1.65;color:#cbd5e1}
+.card h2{font-size:1rem;color:var(--accent);margin-bottom:12px;letter-spacing:.4px}
+.card h3{font-size:.88rem;color:var(--amber);margin:16px 0 8px}
+.card p,.card li{font-size:.85rem;line-height:1.68;color:#c9d6e8}
 .card ul{padding-left:20px;margin:6px 0}
 .card li{margin-bottom:5px}
-.pgref{font-size:.7rem;color:var(--muted);background:#0b1220;border:1px solid var(--border);
+.pgref{font-size:.68rem;color:var(--muted);background:#0a1626;border:1px solid var(--border);
   padding:1px 7px;border-radius:99px;margin-left:6px;white-space:nowrap}
-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.82rem}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.8rem}
 th,td{padding:8px 10px;border:1px solid var(--border);text-align:left;vertical-align:top}
-th{background:#0b1220;color:var(--accent);font-weight:600}
-tr:nth-child(even) td{background:#1a2537}
-.highlight{background:rgba(245,158,11,.12);border-left:3px solid var(--amber);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.84rem}
-
-/* Flashcards */
+th{background:#0a1626;color:var(--accent);font-weight:700}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.highlight{background:rgba(245,158,11,.1);border-left:3px solid var(--amber);
+  padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.83rem;line-height:1.6}
+.formula{background:rgba(56,189,248,.08);border-left:3px solid var(--accent);
+  padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.83rem;line-height:1.8;font-family:'Consolas',monospace}
 .fc-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .fc-controls select,.fc-controls button{
   padding:9px 14px;border-radius:9px;border:1px solid var(--border);
-  background:var(--panel2);color:var(--text);font-size:.8rem;cursor:pointer;
+  background:var(--panel2);color:var(--text);font-size:.79rem;cursor:pointer;font-weight:600;
 }
-.flashcard{
-  perspective:1200px;height:230px;cursor:pointer;margin-bottom:14px;
-}
-.fc-inner{
-  position:relative;width:100%;height:100%;transition:transform .55s;
-  transform-style:preserve-3d;
-}
+.flashcard{perspective:1200px;height:240px;cursor:pointer;margin-bottom:14px}
+.fc-inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
 .flashcard.flipped .fc-inner{transform:rotateY(180deg)}
-.fc-face{
-  position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;
-  display:flex;align-items:center;justify-content:center;text-align:center;
-  padding:28px;font-size:1.02rem;line-height:1.5;border:1px solid var(--border);
-}
-.fc-front{background:linear-gradient(135deg,#1e293b,#243449);font-weight:600}
-.fc-back{background:linear-gradient(135deg,#0c4a6e,#075985);transform:rotateY(180deg);font-size:.9rem}
-.fc-tag{position:absolute;top:10px;left:14px;font-size:.65rem;color:var(--muted);letter-spacing:1px}
-.fc-hint{position:absolute;bottom:10px;right:14px;font-size:.65rem;color:var(--muted)}
-
-/* Quiz */
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;
+  font-size:1rem;line-height:1.55;border:1px solid var(--border)}
+.fc-front{background:linear-gradient(135deg,#1e2f4a,#243a5c);font-weight:600}
+.fc-back{background:linear-gradient(135deg,#0c4a6e,#0b3a63);transform:rotateY(180deg);font-size:.88rem}
+.fc-tag{position:absolute;top:10px;left:14px;font-size:.63rem;color:var(--muted);letter-spacing:1.2px}
+.fc-hint{position:absolute;bottom:10px;right:14px;font-size:.63rem;color:var(--muted)}
 .qbox{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:14px}
-.qtext{font-size:.95rem;font-weight:600;margin-bottom:14px;line-height:1.5}
-.opt{
-  display:block;width:100%;text-align:left;padding:11px 14px;margin-bottom:8px;
+.qtext{font-size:.93rem;font-weight:700;margin-bottom:14px;line-height:1.5}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin-bottom:8px;
   background:var(--panel2);border:1px solid var(--border);border-radius:9px;
-  color:var(--text);font-size:.84rem;cursor:pointer;transition:.15s;
-}
+  color:var(--text);font-size:.83rem;cursor:pointer;transition:.15s}
 .opt:hover{border-color:var(--accent)}
 .opt.correct{background:rgba(34,197,94,.18);border-color:var(--green)}
 .opt.wrong{background:rgba(239,68,68,.18);border-color:var(--red)}
 .opt:disabled{cursor:default}
-.explain{margin-top:10px;font-size:.8rem;color:#a5f3fc;background:rgba(56,189,248,.08);
-  border-left:3px solid var(--accent);padding:9px 13px;border-radius:7px;display:none}
+.explain{margin-top:10px;font-size:.79rem;color:#a5f3fc;background:rgba(56,189,248,.08);
+  border-left:3px solid var(--accent);padding:9px 13px;border-radius:7px;display:none;line-height:1.6}
 .explain.show{display:block}
-.quiz-score{font-size:.85rem;color:var(--muted);margin-bottom:12px}
-
-.btn{
-  padding:10px 20px;border-radius:9px;border:none;font-weight:600;font-size:.82rem;
-  cursor:pointer;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#03212f;
-  transition:.18s;
-}
+.quiz-score{font-size:.84rem;color:var(--muted);margin-bottom:12px}
+.btn{padding:10px 20px;border-radius:9px;border:none;font-weight:700;font-size:.81rem;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));color:#03212f;transition:.18s}
 .btn:hover{filter:brightness(1.1)}
 .btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
-
-.numbers td:first-child{width:60%}
-.badge{display:inline-block;font-size:.68rem;padding:2px 8px;border-radius:99px;
-  background:rgba(56,189,248,.15);color:var(--accent);border:1px solid rgba(56,189,248,.3);margin-left:6px}
-footer{max-width:1100px;margin:24px auto 0;text-align:center;font-size:.7rem;color:var(--muted)}
+footer{max-width:1180px;margin:24px auto 0;text-align:center;font-size:.7rem;color:var(--muted)}
 @media(max-width:560px){
   header{flex-direction:column;align-items:stretch}
-  .flashcard{height:260px}
+  .flashcard{height:270px}
+  nav button{min-width:90px;font-size:.7rem}
 }
 </style>
 </head>
@@ -126,8 +108,8 @@ footer{max-width:1100px;margin:24px auto 0;text-align:center;font-size:.7rem;col
 
 <header>
   <div>
-    <h1>Chapter 7 — <span>General Insurance</span> Study App</h1>
-    <div class="sub">Source: General Chapter 7.pdf · Motor · Property · Marine</div>
+    <h1>General Insurance — <span>Chapters 7 · 8 · 9</span></h1>
+    <div class="sub">Source: General Chapter 7 / 8 / 9 PDFs · No external content</div>
   </div>
   <div class="progress-wrap">
     <div class="bar"><i id="barFill"></i></div>
@@ -137,9 +119,9 @@ footer{max-width:1100px;margin:24px auto 0;text-align:center;font-size:.7rem;col
 
 <nav>
   <button class="active" data-view="overview">📖 Overview</button>
-  <button data-view="motor">🚗 Motor</button>
-  <button data-view="property">🏠 Property</button>
-  <button data-view="marine">🚢 Marine</button>
+  <button data-view="ch7">🚗 Ch.7 Business</button>
+  <button data-view="ch8">📝 Ch.8 Underwriting</button>
+  <button data-view="ch9">🧾 Ch.9 Claims</button>
   <button data-view="flashcards">🃏 Flashcards</button>
   <button data-view="quiz">✅ Quiz</button>
   <button data-view="numbers">🔢 Numbers</button>
@@ -147,349 +129,438 @@ footer{max-width:1100px;margin:24px auto 0;text-align:center;font-size:.7rem;col
 
 <main>
 
-<!-- ============ OVERVIEW ============ -->
+<!-- ================= OVERVIEW ================= -->
 <section class="view active" id="view-overview">
   <div class="card">
-    <h2>Chapter 7 — General Insurance Business</h2>
-    <p>All insurance business other than life insurance is termed General Insurance. In Malaysia, an insurance company must be authorised under the <b>Financial Services Act 2013 (FSA)</b> to carry out general insurance business.<span class="pgref">p.1</span></p>
-    <p style="margin-top:8px">General insurance mainly comprises annual or short-term contracts with variable premiums based on the nature of the risk, the overall experience of a class of business (motor/non-motor), or a portfolio of risks within the same class. It is specifically designed for the <b>indemnification of financial loss</b> and to restore a policy owner to the same financial position held immediately before the loss.</p>
-    <div class="highlight"><b>Key split:</b> General (non-life) insurance is broadly segregated into <b>Motor</b> and <b>Non-Motor</b>.</div>
-  </div>
-
-  <div class="card">
-    <h2>Quick Topic Map</h2>
+    <h2>Study Map — Chapters 7, 8 & 9</h2>
     <table>
-      <tr><th>Section</th><th>Topics</th><th>Pages</th></tr>
-      <tr><td>7.1 Introduction</td><td>Definition, FSA 2013, indemnity principle, motor/non-motor split</td><td>1</td></tr>
-      <tr><td>7.2 Motor Insurance</td><td>RTA 1987, Act Cover, Third Party, TP Fire &amp; Theft, Comprehensive, Commercial, Passenger liability, Motor Trade</td><td>1–6</td></tr>
-      <tr><td>7.3 Property Insurance</td><td>Fire &amp; Special Perils, All Risks, Business Interruption, Houseowners, Householders, Burglary</td><td>6–12</td></tr>
-      <tr><td>7.4 Marine Insurance</td><td>Hull &amp; Machinery, ¾ Collision Liability, P&amp;I, Cargo, FOB</td><td>12–13</td></tr>
+      <tr><th>Chapter</th><th>Topic</th><th>Key Focus</th><th>Pages</th></tr>
+      <tr><td>7</td><td>General Insurance Business</td><td>Motor, Property, Marine — coverage types, exclusions, extensions, premium tables</td><td>1–13</td></tr>
+      <tr><td>8</td><td>General Insurance Underwriting</td><td>Underwriting process, tariff pricing, motor &amp; fire premium computation, reinsurance, documents</td><td>1–10</td></tr>
+      <tr><td>9</td><td>General Insurance Claims</td><td>Claims process, loss adjusters, settlement, average, MIB, KFK, database, disputes, guidelines</td><td>1–11</td></tr>
     </table>
   </div>
-
   <div class="card">
-    <h2>How to use this app</h2>
+    <h2>Cross-Chapter Themes (high-value exam links)</h2>
     <ul>
-      <li><b>Overview</b> — syllabus map and core definitions.</li>
-      <li><b>Motor / Property / Marine</b> — structured notes with page references.</li>
-      <li><b>Flashcards</b> — click to flip, mark <i>Known</i> or <i>Review</i> to track progress.</li>
-      <li><b>Quiz</b> — MCQ &amp; True/False with instant explanations.</li>
-      <li><b>Numbers</b> — the high-yield figures sheet to memorise.</li>
+      <li><b>Motor:</b> Ch.7 coverage types &amp; extra-benefit rates → Ch.8 premium computation → Ch.9 claim notification timelines.</li>
+      <li><b>Fire/Property:</b> Ch.7 perils &amp; exclusions → Ch.8 tariff rates → Ch.9 claim documents &amp; average clause.</li>
+      <li><b>Documents:</b> Ch.8 proposal/cover note/certificate → Ch.9 claim form &amp; support documents.</li>
+      <li><b>Subrogation/Contribution:</b> introduced in Ch.9 §9.5 — links to liability/indemnity in Ch.7.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>How to use</h2>
+    <ul>
+      <li><b>Ch.7 / Ch.8 / Ch.9 tabs</b> — structured notes with page references.</li>
+      <li><b>Flashcards</b> — filter by chapter, flip, mark Known/Review; progress bar tracks mastery.</li>
+      <li><b>Quiz</b> — full question bank (all 3 chapters) with instant explanations.</li>
+      <li><b>Numbers</b> — the high-yield figures consolidated from all chapters.</li>
     </ul>
   </div>
 </section>
 
-<!-- ============ MOTOR ============ -->
-<section class="view" id="view-motor">
+<!-- ================= CHAPTER 7 ================= -->
+<section class="view" id="view-ch7">
   <div class="card">
-    <h2>7.2 Motor Insurance — RTA 1987</h2>
-    <p><b>Section 90(1):</b> It shall not be lawful for any person to use, or cause/permit another to use, a motor vehicle unless a policy of insurance or other security is in force in respect of third party risks.<span class="pgref">p.1</span></p>
-    <h3>Why compulsory?</h3>
+    <h2>7.1 Introduction &amp; 7.2 Motor Insurance</h2>
+    <p><b>General Insurance</b> = all insurance other than life. Authorised under the <b>Financial Services Act 2013 (FSA)</b>. Purpose = <b>indemnification of financial loss</b> — restore the policy owner to the same financial position held immediately before the loss. Split into <b>motor</b> and <b>non-motor</b>.<span class="pgref">p.1</span></p>
+    <h3>RTA 1987 — key provisions</h3>
     <ul>
-      <li>To make available funds needed to compensate victims of road accidents.</li>
-      <li>To ensure funds are readily available when damages are awarded by the courts.</li>
-      <li>To ease the Government's financial burden and protect national interest.</li>
+      <li><b>s.90(1):</b> unlawful to use/cause/permit use of a motor vehicle unless a policy of insurance or other security is in force for third party risks.</li>
+      <li><b>s.90(2):</b> fine ≤ <b>RM1,000</b> or <b>3 months imprisonment</b>; court may disqualify licence for <b>12 months</b>.</li>
+      <li><b>s.91(b):</b> minimum cover = liability for <b>death or bodily injury</b> caused by/arising out of use of vehicle on a road, issued by an authorised insurer.</li>
     </ul>
-    <h3>Penalty — Section 90(2)</h3>
-    <p>Fine not exceeding <b>RM1,000</b> or <b>3 months imprisonment</b>; the court may also disqualify the offender from holding a driving licence for <b>12 months</b> from conviction.<span class="pgref">p.1</span></p>
-    <h3>Minimum cover — Section 91(b)</h3>
-    <p>A policy issued by an <i>authorised insurer</i> covering liability for <b>death or bodily injury</b> to any person caused by/arising out of use of the vehicle or land implement on a road.<span class="pgref">p.2</span></p>
-    <h3>Definition of "road"</h3>
-    <p>Any public road and any other road to which the public has access (including private roads), plus bridges, tunnels, lay-bys, ferry facilities, interchanges, roundabouts, traffic islands, dividers, lanes, acceleration/deceleration lanes, median strips, overpasses, underpasses, approaches, entrance/exit ramps, toll plazas, service areas, and roads under construction.<span class="pgref">p.2</span></p>
+    <p><b>Why compulsory:</b> (1) funds to compensate road accident victims; (2) funds readily available when courts award damages; (3) ease Government's financial burden &amp; protect national interest.<span class="pgref">p.1</span></p>
+    <p><b>"Road"</b> = any public road + any other road to which the public has access (including private roads), bridges, tunnels, lay-bys, ferry facilities, interchanges, roundabouts, traffic islands, dividers, lanes, acceleration/deceleration lanes, median strips, overpasses, underpasses, approaches, ramps, toll plazas, service areas, roads under construction.<span class="pgref">p.2</span></p>
   </div>
 
   <div class="card">
-    <h2>Classification of Motor Vehicles</h2>
+    <h2>7.2.1–7.2.2 Classification &amp; Coverage Types</h2>
     <table>
       <tr><th>Private Car</th><th>Commercial Vehicles</th><th>Motor Cycles</th></tr>
       <tr>
-        <td>Solely domestic &amp; pleasure use and insured's own business. <b>Excludes</b> hire &amp; reward, racing, reliability trials, speed testing, tuition, carriage of goods other than samples, carriage of passengers for hire &amp; reward.</td>
-        <td>Goods carriage — private goods carrier ('C' permit) or public goods carrier ('A' permit); public hire taxis; private hire (self-drive or chauffeur-driven); private/public buses &amp; coaches; special types (ambulance, hearse); Motor Trade.</td>
-        <td>Private: social, domestic, pleasure and insured's own business. Commercial: with/without side-cars, business/trade incl. carriage of goods, <b>excluding</b> carriage of passengers.</td>
+        <td>Domestic, pleasure, own business only. Excludes hire/reward, racing, reliability trials, speed testing, tuition, goods other than samples, passenger carriage for hire/reward.</td>
+        <td>Goods carriage ('C' or 'A' permit); public hire taxis; private hire (self-drive/chauffeur); buses/coaches; special types (ambulance, hearse); Motor Trade.</td>
+        <td>Private: social, domestic, pleasure, own business. Commercial: with/without side-cars, business/trade incl. goods, excluding passengers.</td>
       </tr>
     </table>
+    <h3>Four coverage types (narrowest → widest)</h3>
+    <ul>
+      <li><b>Act Cover</b> — minimum statutory; death/bodily injury only. Not sold standalone in Malaysia (low premiums, high risk of unlimited TP bodily injury claims); bundled with third party.</li>
+      <li><b>Third Party</b> — property damage + death/bodily injury. Preferred by older-vehicle owners; insurers selective due to long-tailed liabilities.</li>
+      <li><b>Third Party Fire &amp; Theft</b> — TP + fire/theft. Premium = <b>75%</b> of comprehensive.</li>
+      <li><b>Comprehensive</b> — widest; newer/financed vehicles. Section A (own damage) + Section B (third party liability).</li>
+    </ul>
+    <span class="pgref">p.3</span>
+  </div>
+
+  <div class="card">
+    <h2>7.2.3 Private Car Comprehensive</h2>
+    <h3>Section A — Loss or Damage</h3>
+    <p>Accidental collision/overturning; collision/overturning from mechanical breakdown or wear &amp; tear; impact by falling objects (no nature peril); fire, explosion, lightning; burglary/housebreaking/theft; malicious act; transit by road/rail/inland waterway and direct sea route Penang–mainland (incl. loading/unloading).</p>
+    <h3>Section B — Third Party Liability</h3>
+    <p>Death/bodily injury — <b>unlimited</b>; property damage — <b>RM3 million</b> any one claim.</p>
+    <h3>Main Exclusions</h3>
+    <p>Passenger injury for hire/reward or in employment; flood/typhoon/hurricane/storm/tempest/volcanic eruption/earthquake/landslide/landslip/subsidence/nature convulsion; motor sport/competition (other than treasure hunts)/reliability trials/hill climbing/rallies; claims &amp; legal costs outside Malaysia, Singapore or Brunei.<span class="pgref">p.4</span></p>
+    <h3>Extra Benefits (buy-back options)</h3>
+    <table>
+      <tr><th>Benefit</th><th>Additional Premium</th></tr>
+      <tr><td>Flood, windstorm, rainstorm, typhoon, hurricane, volcanic eruption, earthquake, landslide</td><td>0.5% of SI / min RM15</td></tr>
+      <tr><td>Breakage of glass in windscreen/windows</td><td>15% of glass value / min RM30</td></tr>
+      <tr><td>Strike, riot, civil commotion</td><td>0.3% of SI / min RM5</td></tr>
+      <tr><td>Car accessories</td><td>15% of accessory value</td></tr>
+      <tr><td>Tuition &amp; testing (private cars, not driving school)</td><td>50% of scheduled premium (without NCD)</td></tr>
+      <tr><td>Additional named driver</td><td>RM10 each</td></tr>
+      <tr><td>All drivers (company/business cars)</td><td>RM50 per vehicle</td></tr>
+      <tr><td>Liability to passengers</td><td>25% of TP premium (+RM10 per seat &gt;5 incl. driver)</td></tr>
+      <tr><td>Passenger negligence liability</td><td>RM7.50 per vehicle</td></tr>
+    </table>
+    <span class="pgref">pp.4–5</span>
+    <h3>Policy Excess &amp; Endorsement 2(f)</h3>
+    <p>Excess = first amount borne by insured; avoids petty claims and deters loss. <b>Compulsory excess RM400</b> for any Section A claim (other than fire/theft) if driver is: under 21; provisional/probationary licence holder; not a named driver; the named driver under 21 and/or provisional/probationary holder.<span class="pgref">p.5</span></p>
+  </div>
+
+  <div class="card">
+    <h2>7.2.4–7.2.6 Commercial, Passenger Liability &amp; Motor Trade</h2>
+    <p><b>Commercial:</b> similar to private car + two extra exclusions — overloading/strain; boiler explosion.<span class="pgref">p.5</span></p>
+    <p><b>Passenger liability:</b> not compulsory EXCEPT passengers carried for hire/reward (buses, coaches, taxis) and passengers carried under a contract of employment. Commercial policies do <b>not</b> include the private-car hire/reward exclusion but <b>exclude</b> employment injury (covered by workmen's comp/EL) and persons not required to be carried by contract of employment.<span class="pgref">pp.5–6</span></p>
+    <p><b>Motor Trade ("road risk"):</b> for manufacture, repair, dealership. Indemnity only while on the road or temporarily garaged during a journey within geographical boundaries and on insured's premises. Motor trade licence/plate per vehicle, or general licence.<span class="pgref">p.6</span></p>
+  </div>
+
+  <div class="card">
+    <h2>7.3 Property Insurance</h2>
+    <table>
+      <tr><th>Policy</th><th>Property Insured</th></tr>
+      <tr><td>Fire and Special Perils</td><td>Buildings, machinery, stock</td></tr>
+      <tr><td>All Risks</td><td>Articles of value</td></tr>
+      <tr><td>Business Interruption</td><td>Gross Profit or Revenue</td></tr>
+      <tr><td>Houseowners</td><td>Dwelling House or Flat</td></tr>
+      <tr><td>Householders</td><td>Household contents &amp; personal effects</td></tr>
+      <tr><td>Theft</td><td>Moveable property</td></tr>
+    </table>
+    <span class="pgref">p.7</span>
+    <h3>Fire &amp; Special Perils</h3>
+    <p><b>Basic cover:</b> fire, lightning, domestic explosion.</p>
+    <p><b>Main exclusions:</b> earthquake/volcanic eruption/nature convulsion; typhoon/hurricane/tornado; burning by public authority order; subterranean fire; explosion other than illuminating/domestic gas; burning of forest/bush/lallang/prairie/pampas/jungle; goods in trust/commission; bullion/unset precious stones; manuscripts/plans/drawings/patterns/models/moulds; securities/documents/stamps/coins/currency/cheques/books/computer records; explosives; theft during/after fire; own fermentation/natural heating/spontaneous combustion.<span class="pgref">p.7</span></p>
+    <p><b>Special perils (15):</b> Aircraft Damage; Earthquake &amp; Volcanic Eruption; Storm Tempest; Flood Damage; Explosion; Impact Damage; Bursting/Overflowing of Water Tanks/Apparatus/Pipes; Riot, Strike &amp; Malicious Damage; Electrical Installation Clause B; Bush or Lallang Fire; Subsidence &amp; Landslip; Spontaneous Combustion; Damage by Falling Trees/Branches; Sprinkler Leakage; Smoke Damage.<span class="pgref">p.8</span></p>
+    <h3>All Risks</h3>
+    <p>Wider than fire — any <b>accidental damage</b> + <b>theft</b>. Named-perils or "any physical loss not specifically excluded". For articles of value (jewellery, watches, cameras, artworks, antiques, collectibles) — usually <b>agreed value</b> basis.</p>
+    <p><b>Main exclusions:</b> riot/strike/civil commotion/earthquake/volcanic eruption; wear &amp; tear/depreciation/deterioration/moth/vermin/cleaning/restoring; scratching/breakage of lenses/glass/brittle; mechanical/electrical breakdown; confiscation/detention by customs; <b>theft by deception</b>.<span class="pgref">p.8</span></p>
+  </div>
+
+  <div class="card">
+    <h2>7.3.3 Business Interruption</h2>
+    <div class="formula">
+      Gross Profit = (Turnover + closing stock + WIP) − (Opening stock + WIP + uninsured working expenses)<br>
+      Uninsured Working Expenses = purchases, transport, advertisement, water &amp; electricity, etc.<br>
+      Indemnity Period = from date of material damage to no later than the specified months<br>
+      Sum Insured = Annual GP × (Indemnity Period months ÷ 12)  ·  e.g. IP 18 → SI = GP × 18/12
+    </div>
+    <p><b>Excluded losses:</b> industrial action/sabotage; cost of recovering reputation; loss of customers/business; loss of key personnel/skilled manpower; bankruptcy/closure; goodwill/copyright/trademarks/economic losses.<span class="pgref">pp.8–9</span></p>
+  </div>
+
+  <div class="card">
+    <h2>7.3.4–7.3.6 Houseowners, Householders &amp; Burglary</h2>
+    <h3>Houseowners (buildings)</h3>
+    <p>Covers private dwelling houses, flats, apartments (residential only), fixtures/fittings, garages, outbuildings, walls, gates, fences.</p>
+    <p><b>Specified perils (1–11):</b> fire/lightning/thunderbolt/subterranean fire; bursting/overflowing domestic water tanks/pipes; theft by actual, forcible and violent means; explosion; earthquake &amp; volcanic eruption; aircraft/aerial devices; impact by road vehicles or animals not belonging to/under control of insured/family; hurricane/cyclone/typhoon/windstorm; flood (excluding subsidence/landslip); rent up to <b>10%</b> of total SI; public liability up to <b>RM50,000</b> incl. legal expenses with insurer's consent.</p>
+    <p><b>Exclusions:</b> windstorm damage to buildings under construction/repair, metal smoke stacks, awnings, blinds, signs, outdoor fixtures incl. gates &amp; fences; subsidence/landslip unless from earthquake/volcanic eruption.<span class="pgref">pp.9–10</span></p>
+    <h3>Householders (contents)</h3>
+    <p>Jewellery/gold/silver capped at <b>1/3</b> of total SI on contents. Items 1–11 plus: (12) property temporarily removed in Malaysia up to 15% of SI; (13) property in transit/on person up to 15% (excluding nature perils); (14) breakage of mirrors (excluding hand mirrors); (15) fatal injury within 3 months up to <b>RM10,000 or ½ SI</b> whichever is lower; (16) servants' clothing/personal effects.</p>
+    <p><b>Exclusions:</b> subsidence/landslip unless from earthquake/volcanic eruption; own fermentation/natural heating/spontaneous combustion.</p>
+    <p><b>Optional extensions:</b> Houseowners — plate glass &gt; RM500/piece, alterations/repairs/additions. Householders — un-occupancy &gt; 90 days, full theft cover. Both — Riot, Strike &amp; Malicious Damage; Subsidence &amp; Landslip; Increased Public Liability.<span class="pgref">pp.10–11</span></p>
+    <h3>Burglary</h3>
+    <p>Theft from violent entry/exit. Covers business property (stocks, materials, furniture, office equipment, plant &amp; machinery, employees' effects) and damage to premises even if nothing stolen. <b>Full Value</b> (actual total value, high-value disposable goods) vs <b>First Loss</b> (max probable loss, % of full value; a lower % → higher premium as exposure reduces).</p>
+    <p><b>Exclusions:</b> depreciation/consequential loss/loss of market/stock-taking losses; fire or explosion; collusion with insured/household/employees/servants/lawful persons; premises vacant/abandoned.<span class="pgref">pp.11–12</span></p>
+  </div>
+
+  <div class="card">
+    <h2>7.4 Marine Insurance</h2>
+    <p>Origins at <b>Edward Lloyd's Coffee House</b> → <b>Lloyd's of London</b>.</p>
+    <table>
+      <tr><th>Subject Matter</th><th>Exposure</th></tr>
+      <tr><td>Hull and Machinery</td><td>Sinking, stranding, grounding, capsizing; collision liability</td></tr>
+      <tr><td>Cargo and Freight</td><td>Perils of the sea, fire, theft, pilferage incl. loading/unloading/storage</td></tr>
+      <tr><td>Ship Builders' Risks</td><td>Loss/damage during construction</td></tr>
+    </table>
+    <p><b>Hull:</b> covers maritime perils, salvage, limited property damage liability — terms in <b>Institute Time Clauses – Hulls</b>. Covers only <b>¾ collision liability</b> (¼ by P&amp;I Clubs). Max recovery = insured value of ship. <b>P&amp;I</b> covers broader third-party risks: carrier's liability to cargo-owner, post-collision shipowner liability, environmental pollution, war risk.</p>
+    <h3>Worked Example (p.13)</h3>
+    <table>
+      <tr><th></th><th>Vessel A</th><th>Vessel B</th></tr>
+      <tr><td>Blame</td><td>75%</td><td>25%</td></tr>
+      <tr><td>Own damage</td><td>$100,000</td><td>$200,000</td></tr>
+      <tr><td>Liability to other</td><td>$150,000 (75%×200k)</td><td>$25,000 (25%×100k)</td></tr>
+      <tr><td>Net settlement</td><td colspan="2">$125,000 paid to B</td></tr>
+      <tr><td>Underwriter ¾</td><td>$112,500</td><td>$18,750</td></tr>
+      <tr><td>P&amp;I ¼</td><td>$37,500</td><td>$6,250</td></tr>
+    </table>
+    <p>Responsibility determined by <b>International Regulations for the Prevention of Collisions at Sea</b>; apportionment based on causative importance of breaches. <b>FOB</b> — risk and transport/insurance cost pass to buyer once goods are on board.<span class="pgref">p.13</span></p>
+  </div>
+</section>
+
+<!-- ================= CHAPTER 8 ================= -->
+<section class="view" id="view-ch8">
+  <div class="card">
+    <h2>8.1–8.3 Underwriting Introduction &amp; Guidelines</h2>
+    <p><b>Underwriting</b> = selecting risks, classifying by insurability, assigning appropriate rates — includes <b>rejection</b> of non-qualifying risks. Underwriter refers to the <b>Underwriting Guide</b>. Too-low premium → underwriting losses; too-high → losing business to competitors. Balance premium growth &amp; profitability.<span class="pgref">p.1</span></p>
+    <h3>Underwriting Process (3 steps)</h3>
+    <ul>
+      <li>1. Evaluation, assessment and selection of risks for insurance</li>
+      <li>2. Pricing of insurance to charge premiums commensurate with risk</li>
+      <li>3. Establish policy coverage terms and conditions</li>
+    </ul>
+    <span class="pgref">p.1</span>
+    <h3>Guidelines</h3>
+    <ul>
+      <li><b>Preferred risks</b> — e.g. motor: older, experienced drivers, usually married males &gt;30, good claims record.</li>
+      <li><b>Referred risks</b> — hazardous characteristics; e.g. fire furniture/wood-working — risk engineer/surveyor assesses structures, processes, housekeeping.</li>
+      <li><b>Declined risks</b> — high risk exposures: taxis, tour coaches, express buses (accumulation); aviation (catastrophic). Pooled: <b>Malaysian Motor Insurance Pool</b>, <b>Malaysian Aviation Pool</b>.</li>
+    </ul>
     <span class="pgref">p.2</span>
   </div>
 
   <div class="card">
-    <h2>Types of Motor Insurance Coverage</h2>
-    <p><b>Act Cover → Third Party → Third Party Fire &amp; Theft → Comprehensive</b> (narrowest to widest).<span class="pgref">p.3</span></p>
-    <h3>1. Act Cover</h3>
-    <p>Minimum statutory cover under RTA — death or bodily injury only. In Malaysia it is <b>not sold as a standalone policy</b> but provided together with third party insurance. Reason: low premiums and high risk of unlimited third party bodily injury claims.</p>
-    <h3>2. Third Party</h3>
-    <p>Property damage + death/bodily injury. Premiums higher than Act Cover but much lower than comprehensive. Sought mainly by owners of older vehicles; insurers more selective due to long-tailed liability risks and escalating court awards.</p>
-    <h3>3. Third Party, Fire &amp; Theft</h3>
-    <p>Third party + loss/damage from fire or theft. Premium = <b>75% of comprehensive premium</b>.</p>
-    <h3>4. Comprehensive</h3>
-    <p>Widest form of cover — for newer vehicles, especially hire purchase/finance. Two sections: Section A (own vehicle) and Section B (third party liability).</p>
+    <h2>8.4–8.5 Pricing &amp; Tariffs</h2>
+    <h3>Gross Premium Components</h3>
+    <ul>
+      <li>(a) Risk premium</li>
+      <li>(b) Expenses, commission and brokerage</li>
+      <li>(c) Contingency or security (for variation in losses)</li>
+      <li>(d) Margin of profit</li>
+    </ul>
+    <span class="pgref">p.2</span>
+    <h3>Tariffs (PIAM-enforced)</h3>
+    <ul>
+      <li><b>Malaysian Motor Insurance Tariff (1978)</b> — cover types, premium rating, standard wording, exclusions, extensions, extra benefits &amp; premiums, NCD levels for vehicle types in Peninsular &amp; East Malaysia.</li>
+      <li><b>Revised Fire Tariff (RFT 2000)</b> — premium rating, FEA discounts, construction &amp; town classifications, scope of standard fire policy, warranties, clauses &amp; endorsements for trades/processes.</li>
+    </ul>
+    <span class="pgref">pp.2–3</span>
   </div>
 
   <div class="card">
-    <h2>Private Car Comprehensive — Scope of Cover</h2>
-    <h3>Section A — Loss or Damage to the Vehicle</h3>
-    <ul>
-      <li>(a) Accidental collision or overturning</li>
-      <li>(b) Collision or overturning caused by mechanical breakdown or wear and tear</li>
-      <li>(c) Impact damage by falling objects (provided no flood, typhoon, storm, volcanic eruption, earthquake, landslide, subsidence or other convulsion of nature)</li>
-      <li>(d) Fire, explosion or lightning</li>
-      <li>(e) Burglary, housebreaking or theft</li>
-      <li>(f) Malicious act</li>
-      <li>(g) When in transit (incl. loading/unloading) by: (i) road, rail or inland waterway; (ii) direct sea route across the straits between Penang island and the mainland</li>
-    </ul>
-    <h3>Section B — Liability to Third Parties</h3>
-    <ul>
-      <li>(a) Death or bodily injury — <b>unlimited liability</b></li>
-      <li>(b) Damage to property — limited to <b>RM3 million any one claim</b></li>
-    </ul>
-    <span class="pgref">p.4</span>
-    <h3>Main Exclusions</h3>
-    <ul>
-      <li>Death/bodily injury to passengers carried for hire or reward, or persons injured in the course of employment by the insured/authorised driver</li>
-      <li>Flood, typhoon, hurricane, storm, tempest, volcanic eruption, earthquake, landslide, landslip, subsidence, sinking of soil/earth or other convulsion of nature</li>
-      <li>Motor sport or competition (other than treasure hunts), reliability trials, hill climbing, rallies</li>
-      <li>Claims, legal costs and expenses <b>outside Malaysia, Singapore or Brunei</b></li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>Extra Benefits ("buy-back" options)</h2>
+    <h2>8.6 Motor Premium Computation</h2>
+    <p><b>ABC Company Limited — BMW 528i, 2,793cc, 2008, SI RM300,000, NCD NIL (2 claims)</b></p>
     <table>
-      <tr><th>Extra Benefit</th><th>Additional Premium</th></tr>
-      <tr><td>1. Flood, windstorm, rainstorm, typhoon, hurricane, volcanic eruption, earthquake, landslide, etc.</td><td>0.5% of sum insured or minimum RM15</td></tr>
-      <tr><td>2. Breakage of glass in windscreen/windows</td><td>15% of value of glass or minimum RM30</td></tr>
-      <tr><td>3. Strike, riot and civil commotion</td><td>0.3% of sum insured or minimum RM5</td></tr>
-      <tr><td>4. Car accessories</td><td>15% of value of accessories</td></tr>
-      <tr><td>5. Tuition &amp; testing (privately owned cars, not driving institute/school)</td><td>50% of scheduled premium (without NCD)</td></tr>
-      <tr><td>6. Additional named driver</td><td>RM10 each additional driver</td></tr>
-      <tr><td>7. All drivers (private cars issued to a company/business)</td><td>RM50 per vehicle</td></tr>
-      <tr><td>8. Liability to passengers</td><td>25% of third party premium (+RM10 for every seat exceeding 5 incl. driver)</td></tr>
-      <tr><td>9. Liability of passengers for acts of negligence</td><td>RM7.50 per vehicle</td></tr>
+      <tr><th>Cubic Capacity</th><th>Comprehensive</th><th>Third Party</th><th>Act Cover</th></tr>
+      <tr><td>1400</td><td>225.20</td><td>72.00</td><td>60.75</td></tr>
+      <tr><td>1650</td><td>251.50</td><td>81.00</td><td>67.50</td></tr>
+      <tr><td>2200</td><td>277.90</td><td>90.00</td><td>76.50</td></tr>
+      <tr><td><b>3050</b></td><td><b>304.20</b></td><td><b>99.00</b></td><td><b>85.50</b></td></tr>
+      <tr><td>4100</td><td>330.50</td><td>108.00</td><td>92.25</td></tr>
+      <tr><td>4250</td><td>356.80</td><td>117.00</td><td>99.00</td></tr>
+      <tr><td>4400</td><td>383.20</td><td>126.00</td><td>108.00</td></tr>
+      <tr><td>Over 4400</td><td>409.50</td><td>135.00</td><td>114.75</td></tr>
+    </table>
+    <table>
+      <tr><th>Item</th><th>Amount</th></tr>
+      <tr><td>Basic Premium (304.20 + 26.00 × 299)</td><td>RM 8,078.20</td></tr>
+      <tr><td>Less NCD</td><td>NIL</td></tr>
+      <tr><td>SRCC — 0.30% of SI</td><td>RM 900.00</td></tr>
+      <tr><td>Windscreen — 15% of windscreen SI</td><td>RM 450.00</td></tr>
+      <tr><td>Flood/windstorm etc. — 0.50% of SI</td><td>RM 1,500.00</td></tr>
+      <tr><td>Liability to passengers — 25% of TP premium</td><td>RM 24.75</td></tr>
+      <tr><td>All drivers (company car)</td><td>RM 50.00</td></tr>
+      <tr><td><b>Total Premium</b></td><td><b>RM 11,002.95</b></td></tr>
+      <tr><td>Add: 6% Service Tax</td><td>RM 660.18</td></tr>
+      <tr><td>Add: Stamp Duty</td><td>RM 10.00</td></tr>
+      <tr><td><b>Total Amount Payable</b></td><td><b>RM 11,673.13</b></td></tr>
+    </table>
+    <span class="pgref">pp.3–4</span>
+  </div>
+
+  <div class="card">
+    <h2>8.7 Fire Premium Computation</h2>
+    <p><b>XYZ Company Limited — shop lot KL, brick walls/concrete roof, printers &amp; book publishers. Total SI RM820,000</b> (Building 500k, Plant 100k, Stock 200k, Office 20k).</p>
+    <table>
+      <tr><th>Construction Class</th><th>1A</th><th>1B</th><th>2</th><th>3</th></tr>
+      <tr><td>Trade Code 2124 rate</td><td>0.190</td><td>0.254</td><td>0.411</td><td>0.644</td></tr>
+    </table>
+    <table>
+      <tr><th>Item</th><th>Rate</th><th>Premium</th></tr>
+      <tr><td>Basic fire/lightning/domestic explosion on RM820,000</td><td>0.190%</td><td>RM 1,558.00</td></tr>
+      <tr><td>Riot, Strike &amp; Malicious Damage</td><td>0.014% of SI</td><td>RM 114.80</td></tr>
+      <tr><td>Bursting/Overflowing of Water Tanks</td><td>0.005% of SI</td><td>RM 41.00</td></tr>
+      <tr><td>Electrical Installation Clause (B)</td><td>0.056% on electrical machinery</td><td>RM 56.00</td></tr>
+      <tr><td>Flood</td><td>0.086% of SI</td><td>RM 705.20</td></tr>
+      <tr><td>Add: Service Tax</td><td>6% of gross premium</td><td>RM 148.50</td></tr>
+      <tr><td>Stamp Duty</td><td></td><td>RM 10.00</td></tr>
+      <tr><td><b>Premium Payable</b></td><td></td><td><b>RM 2,633.50</b></td></tr>
     </table>
     <span class="pgref">pp.4–5</span>
   </div>
 
   <div class="card">
-    <h2>Policy Excess</h2>
-    <p>An excess is the first amount borne by the insured in a claim. It avoids small (petty/frivolous) claims which are expensive to administer, and deters the insured from causing a loss since he bears the first portion.</p>
-    <h3>Compulsory Excess — Endorsement 2(f)</h3>
-    <p>Additional <b>RM400</b> for any Section A claim (other than fire or theft) if the vehicle is driven by any person who is:</p>
+    <h2>8.8 Underwriting Considerations &amp; Rating Factors</h2>
+    <table>
+      <tr><th>Class</th><th>Underwriting Considerations</th><th>Rating Factors</th></tr>
+      <tr><td>Motor</td><td>Vehicle type; use; age &amp; condition; modification; owner's occupation</td><td>Cubic capacity/tonnage; market value; year of manufacture; claims history; driving experience</td></tr>
+      <tr><td>Fire</td><td>Hazardous process/storage; basis of indemnity; location/terrain; adequacy of SI</td><td>Trade/occupation; construction class; extraneous perils; FEA installed; duration</td></tr>
+      <tr><td>Burglary</td><td>Type of goods; location; structure; security/alarms</td><td>Type of goods &amp; business; SI (first loss or full value)</td></tr>
+      <tr><td>Personal Accident</td><td>Age; health; hazardous activities</td><td>Occupation; benefits (lump sum, weekly disablement, medical)</td></tr>
+      <tr><td>Contractors' All Risks</td><td>Technological changes; natural hazards</td><td>Insured values; duration incl. maintenance; contractor experience</td></tr>
+    </table>
+    <span class="pgref">pp.5–6</span>
+  </div>
+
+  <div class="card">
+    <h2>8.9 Reinsurance</h2>
+    <p>Transfer of risks by an insurer to a reinsurer ("insuring insurers"); contract between <b>reinsured</b> and <b>reinsurer</b>.</p>
+    <p><b>Five benefits:</b> geographical spread of risks; protects solvency margin; increases underwriting capacity; financial &amp; operational stability; cash flow and asset management.<span class="pgref">p.6</span></p>
+    <p><b>Two key functions:</b> (1) cushion impact of catastrophic loss (earthquake, tsunami, flood); (2) protect against accumulation of losses from a single event (air crash, 9/11) across property, liability and casualty.</p>
+  </div>
+
+  <div class="card">
+    <h2>8.10 Documents</h2>
+    <h3>Proposal Form</h3>
+    <p>Questionnaires per class to gather info for risk assessment; enables prudent judgement and further clarification. Both parties must disclose accurately, clearly, concisely, timely. <b>Not used in marine cargo</b> — invoice, purchase order, shipper's receipt provide evidence.<span class="pgref">pp.6–7</span></p>
+    <h3>Cover Note</h3>
+    <p>Temporary confirmation of cover pending policy issuance; evidence of a valid contract, subject to standard terms. Writing required — Marine Insurance Act 1906 s.22. RTA 1987 s.91 requires a policy in force; <b>s.91(4)</b> — policy of no effect unless and until a certificate is issued and delivered.<span class="pgref">p.7</span></p>
+    <h3>Motor e-Cover Note</h3>
+    <p>Replaced the physical motor cover note in <b>2005</b> (e-Government). Required for registration/licensing; transmitted electronically to <b>JPJ</b> (unsettled summonses may prohibit confirmation).<span class="pgref">p.7</span></p>
+    <h3>Certificate of Insurance</h3>
+    <p><b>Motor:</b> proof of coverage in RTA-prescribed form; on cancellation must be surrendered <b>within 7 days</b> (or statutory declaration if lost/destroyed) — failure is an offence. <b>Marine:</b> used in marine open cover/floating policy.<span class="pgref">p.7</span></p>
+    <h3>Policy Form</h3>
+    <p>Evidence in writing, not the contract itself. Must be <b>stamped</b> under the Stamp Act; otherwise inadmissible in court. Tariff wording obligatory for <b>fire and motor</b>.<span class="pgref">p.8</span></p>
+    <h3>Renewal Notice &amp; Certificate</h3>
+    <p>Most contracts annual/renewable — except <b>contractors'/erection all risks and marine cargo</b>. No legal obligation to remind; insurers invite renewal to retain business. Onus on insured to disclose material changes (renewal = new contract). Renewal = time to review sum insured adequacy (else condition of <b>'average'</b> applies). Similar terms → renewal certificate; different terms → fresh policy form (contains Schedule-type info and amendments).<span class="pgref">p.8</span></p>
+  </div>
+</section>
+
+<!-- ================= CHAPTER 9 ================= -->
+<section class="view" id="view-ch9">
+  <div class="card">
+    <h2>9.1–9.2 Claims Process</h2>
+    <p>Insurer has legal &amp; moral duty to pay claims promptly/fairly; efficient settlement is the hallmark of fulfilling contractual obligations. Regulators set minimum standards/timelines; insurers must pay only valid claims and prevent fraud/exaggeration (which raises claim costs and insurance cost).<span class="pgref">p.1</span></p>
+    <h3>Four Steps</h3>
+    <p>Notification of loss → Registration of Claims → Verification of Claims → Offer and Discharge.</p>
+    <h3>9.2.1 Notification</h3>
+    <p>Condition precedent: immediate notification. Verbal or written; full particulars + claim form + supporting documents within <b>14–30 days</b> as stipulated.</p>
+    <p><b>Motor Tariff Notice No. 9 of 2007:</b></p>
     <ul>
-      <li>under the age of 21 years;</li>
-      <li>the holder of a provisional or probationary driving licence;</li>
-      <li>not a named driver in the policy;</li>
-      <li>the named driver, under 21 and/or holding a provisional/probationary licence.</li>
+      <li>(a) Within <b>7 days</b> if not physically disabled/hospitalised.</li>
+      <li>(b) Within <b>30 days</b> or as soon as practicable if physically disabled and hospitalised.</li>
+      <li>(c) Longer period may be allowed subject to specific proof.</li>
+    </ul>
+    <p>Insured must act in good faith to minimise further loss — safeguard vehicle, not leave unattended; in liability insurance submit writs/summons/legal documents, no admission of liability, no replies/acknowledgements without insurer's prior written consent.<span class="pgref">pp.1–2</span></p>
+    <h3>9.2.2 Registration</h3>
+    <p>Every insurer maintains an up-to-date claims register immediately upon notification; proper accurate provisions maintained; reserves cannot be removed while claim outstanding. Form: electronic/manual/both. <b>Acknowledgement letter within 7 days</b> of registration.<span class="pgref">p.2</span></p>
+    <h3>9.2.3 Verification</h3>
+    <ul>
+      <li><b>Check coverage:</b> policy in force &amp; premiums paid; loss caused by insured peril; loss to same subject matter insured.</li>
+      <li><b>Check validity:</b> claimant is rightful owner with insurable interest; any breach of policy condition precedent or duty of good faith.</li>
+      <li><b>Investigate cause:</b> small claims internally; larger claims require claims specialists, loss adjusters, forensic experts.</li>
+    </ul>
+    <span class="pgref">p.2</span>
+    <h3>9.2.4 Investigation</h3>
+    <p>Investigate cause and ascertain amount. <b>Loss adjusters</b> must be registered in Malaysia; independent professionals appointed to investigate cause/circumstances and quantum.</p>
+    <p><b>Responsibilities:</b> negotiate/settle swiftly; preserve insured's interest &amp; prevent aggravated damage; advise on risk improvement; assist insured with particulars &amp; witnesses; ascertain subrogation rights; establish contribution proportions with other insurers.<span class="pgref">p.3</span></p>
+  </div>
+
+  <div class="card">
+    <h2>9.3 Claim Documents</h2>
+    <table>
+      <tr><th>Class</th><th>Documents</th></tr>
+      <tr><td>Fire</td><td>Photographs; technician's report; purchase invoices, repair bills, sales records, related documents; police report (extensive damage); fire brigade report (extensive damage)</td></tr>
+      <tr><td>Burglary</td><td>Police report; purchase invoices, repair bills, sales records, related documents</td></tr>
+      <tr><td>Personal Accident Death</td><td>Post-mortem report; death certificate; burial certificate; police report; letter of employment</td></tr>
+      <tr><td>Motor Own Damage</td><td>Police report; certified copy of vehicle registration card &amp; road tax; certified copy of driving licence &amp; identity card of driver</td></tr>
+    </table>
+    <span class="pgref">pp.3–4</span>
+  </div>
+
+  <div class="card">
+    <h2>9.4 Claim Settlement &amp; Repudiation</h2>
+    <p>All GI contracts are contracts of <b>indemnity</b> — except personal accident (fixed compensation). Principle: restore insured to the same financial position after loss as before. Option to pay cash, repair, replace or reinstate lies with the <b>insurer</b>, based on nature/severity.</p>
+    <p><b>Liability claims:</b> indemnify potential legal liability to third party; may take long legal process; reserves adjusted for inflation; courts may award non-financial losses (pain &amp; suffering, loss of amenities/faculties) plus liquidated damages.</p>
+    <p>Not all claims settle — repudiation on technical breach or breach of good faith. Justifiable reasons + advisory on appeal avenues + info about <b>Financial Mediation Bureau (FMB)</b> must be given.</p>
+    <h3>Grounds for repudiation</h3>
+    <ol>
+      <li>Loss/damage not caused by an insured peril;</li>
+      <li>Loss not included in scope of cover;</li>
+      <li>Policy void due to breach of a fundamental condition;</li>
+      <li>Non-disclosure of material fact which the insured is not aware of.</li>
+    </ol>
+    <span class="pgref">p.4</span>
+  </div>
+
+  <div class="card">
+    <h2>9.5 Claim Recoveries — Subrogation, Salvage, Contribution</h2>
+    <p>Settlement also involves recoveries from coinsurers/reinsurers, third parties (subrogation), and other insurers (contribution).</p>
+    <ul>
+      <li><b>Subrogation:</b> insurer compensating insured is subrogated to the insured's rights against the third party.</li>
+      <li><b>Salvage:</b> insurer's equitable right to residual value of property after paying a total loss.</li>
+      <li>Ceding insurers commonly share subrogation and salvage recoveries with reinsurers who contributed. Reinsurance contracts typically allocate these or net them off in the "ultimate net loss".</li>
     </ul>
     <span class="pgref">p.5</span>
+    <h3>9.6 Application of Average</h3>
+    <div class="formula">Claim payable = (Sum Insured ÷ Value at risk) × Loss</div>
+    <p>"Subject to average" = if SI at time of loss is less than insurable value, claim is reduced in proportion to underinsurance. Applies to partial loss claims on underinsured property (except "agreed value" policies). Insured should review SI against cost-of-living index/inflation at renewal and during the period when additions/improvements are made.<span class="pgref">p.5</span></p>
   </div>
 
   <div class="card">
-    <h2>Commercial Vehicle, Passenger Liability &amp; Motor Trade</h2>
-    <h3>Commercial Vehicle Insurance</h3>
-    <p>Similar to private car, with two additional exclusions: (1) damage caused by overloading or strain; (2) damage caused by explosion of any boiler forming part of / attached to / on the insured vehicle.<span class="pgref">p.5</span></p>
-    <h3>Liability to Passengers</h3>
-    <p><b>Not compulsory in Malaysia EXCEPT</b> for: (i) passengers carried for hire or reward (public/private buses, coaches, taxis); (ii) passengers carried by reason of/pursuant to a contract of employment with the insured.</p>
-    <p>Commercial vehicle policies do <b>NOT</b> include the private-car exclusion "death or bodily injury to any passenger carried for hire or reward". They <b>exclude</b>: (i) injury arising out of and in the course of employment by the insured/authorised driver (covered by workmen's compensation/employer's liability); (ii) persons carried in/on or entering/alighting from the vehicle unless required by contract of employment.<span class="pgref">pp.5–6</span></p>
-    <h3>Motor Trade ("road risk")</h3>
-    <p>For traders in manufacture, repair and dealership of motor vehicles. Indemnity only while the vehicle is on the road or temporarily garaged during a journey within geographical boundaries and on the insured's business premises. A motor trade licence/plate is required per vehicle, or a general licence for all vehicles in custody.<span class="pgref">p.6</span></p>
+    <h2>9.7–9.9 MIB, KFK &amp; Centralised Database</h2>
+    <h3>Motor Insurers' Bureau (MIB)</h3>
+    <p>Based on a Principal Agreement on <b>15 January 1968</b> with the Minister of Transport and authorised general insurers, to secure compensation to third party victims of road accidents denied compensation by absence/ineffective insurance under s.90 RTA 1987.</p>
+    <p>If a West Malaysia court judgment is not satisfied within <b>28 days</b>, MIB pays the full judgment sum against an uninsured person for death or injury. MIB is a company limited by guarantee with no assets — its member general insurers guarantee payment. After <b>1 January 1992</b>, replaced by a Substituted Principal Agreement including Sabah &amp; Sarawak; provides compassionate payments/allowances without requiring court judgment.</p>
+    <p>For untraceable/hit-and-run drivers (no specific provision), MIB makes <b>compassionate payments at its sole discretion</b> to victims/dependents.<span class="pgref">pp.5–6</span></p>
+    <h3>Knock-for-Knock (KFK)</h3>
+    <p>Market agreement signed in <b>1987</b>, incorporated in the Malaysian Motor Tariff, enforced by PIAM members to speed settlement and reduce legal/admin costs. Each insurer handles its own insured's claim where parties have private car comprehensive insurance regardless of blame; insurers agree not to exercise subrogation against each other (swings and balances).</p>
+    <p><b>Main provisions:</b> application of excess (if any); exclusion of vehicles carrying passengers for hire/reward (taxis, buses); exclusion of hire-and-drive (self-drive or chauffeur); exclusion of loss/damage by fire only.</p>
+    <p><b>Revised KFK (June 2001, Supplemental Agreement):</b> under comprehensive policy, if insured/authorised driver not at fault, insured may claim own damage against own insurer instead of third party claim — <b>NCD not forfeited</b>.<span class="pgref">pp.6–7</span></p>
+    <h3>Centralised Database for Motor Repairs Estimation</h3>
+    <p>2001, developed by <b>Motordata Research Consortium Sdn Bhd</b>, to minimise subjectivity in motor repairs estimation; improves transparency, reduces fraud/leakage from collusion.</p>
+    <p><b>Workflow:</b> damaged car at panel workshop → digital photos → repairer prepares electronic estimate (itemised parts + labour) → images/documents sent to <b>Claims Processing Centre (CPC)</b> → insurer retrieves/assigns to adjuster if necessary → approves electronically. Loss adjuster if loss is large. Duplicate claims (same vehicle registration) detected → MRC alerts insurers of possible fraud.<span class="pgref">pp.7–8</span></p>
+  </div>
+
+  <div class="card">
+    <h2>9.10–9.13 Disputes, Post-Settlement &amp; Guidelines</h2>
+    <h3>Claim Disputes</h3>
+    <p>Two core issues: (1) liability (whether insurer is liable); (2) quantum of settlement. Other causes: delay in settlement; material fact not disclosed; proposal form not duly signed; no insurable interest; inferior repairs; poor customer service; panel workshop hasn't started repairs; no parts available.</p>
+    <p><b>Resolution channels:</b></p>
+    <ul>
+      <li><b>Negotiation</b> — amicable settlement through discussions.</li>
+      <li><b>Arbitration</b> — quantum disputes; less formal than court; adjudicated by arbitrator.</li>
+      <li><b>Mediation</b> — FMB; decision binding on insurer but <b>not</b> on insured/claimant.</li>
+      <li><b>Litigation</b> — court process if others fail; costly and slow.</li>
+    </ul>
+    <span class="pgref">pp.8–9</span>
+    <h3>Post-Settlement Action</h3>
+    <ol>
+      <li><b>Terminate policy</b> — total loss where SI becomes payable (PA accidental death; theft under comprehensive motor; fidelity guarantee claim).</li>
+      <li><b>Reduce SI</b> by amount of loss under property insurance for partial loss. Standard fire policy has <b>'reinstatement of loss clause'</b> — automatic reinstatement of SI to original amount until expiry, subject to pro rata additional premium.</li>
+    </ol>
+    <span class="pgref">p.9</span>
+    <h3>Guidelines on Claims Settlement Practices</h3>
+    <p>Issued <b>February 1995</b> — JPI/GPI14. Part I: non-motor; Part II: motor. Also covers registration/records, internal workflow/authority limits.</p>
+    <table>
+      <tr><th>Process</th><th>Timeline</th></tr>
+      <tr><td>Acknowledgement of claim notification</td><td>7 days upon registration</td></tr>
+      <tr><td>Assignment of adjusters</td><td>Major towns 7 days / Other locations 14 days</td></tr>
+      <tr><td>Adjusters to submit report</td><td>7 days</td></tr>
+      <tr><td>Approval by insurer</td><td>7 days</td></tr>
+      <tr><td>Payment to claimant</td><td>7 days reimbursable / 14 days below RM1m / 21 days above RM1m</td></tr>
+      <tr><td>Repudiation</td><td>14 days</td></tr>
+    </table>
+    <span class="pgref">p.9</span>
   </div>
 </section>
 
-<!-- ============ PROPERTY ============ -->
-<section class="view" id="view-property">
-  <div class="card">
-    <h2>7.3 Property Insurance — Overview</h2>
-    <p>Covers tangible property (buildings, machinery, plant, etc.) against loss/damage by fire, flood and other extraneous perils. Motor vehicles, ships and aircraft are dealt with by specialised motor/marine/aviation insurance.<span class="pgref">p.7</span></p>
-    <table>
-      <tr><th>Policy</th><th>Property Insured</th></tr>
-      <tr><td>Fire and Special Perils</td><td>Buildings, machinery, stock, etc.</td></tr>
-      <tr><td>All Risks</td><td>Articles of value</td></tr>
-      <tr><td>Business Interruption</td><td>Gross Profit or Revenue</td></tr>
-      <tr><td>Houseowners</td><td>Dwelling House or Flat</td></tr>
-      <tr><td>Householders</td><td>Household contents and personal effects</td></tr>
-      <tr><td>Theft</td><td>Moveable property</td></tr>
-    </table>
-  </div>
-
-  <div class="card">
-    <h2>Fire and Special Perils</h2>
-    <p><b>Basic cover:</b> fire, lightning, domestic explosion.<span class="pgref">p.7</span></p>
-    <h3>Main Exclusions</h3>
-    <ul>
-      <li>Earthquake, volcanic eruption or other convulsion of nature</li>
-      <li>Typhoon, hurricane, tornado and the like</li>
-      <li>Burning of property by order of any public authority</li>
-      <li>Subterranean fire</li>
-      <li>Explosion other than gas used for illuminating and domestic purposes</li>
-      <li>Burning of forest, bush, lallang, prairie, pampas, jungle; clearing of land by fire</li>
-      <li>Goods held in trust or on commission</li>
-      <li>Bullion or unset precious stones</li>
-      <li>Manuscripts, plans, drawings, designs, patterns, models, moulds</li>
-      <li>Securities, obligations, documents, stamps, coins, currency notes, cheques, books of account, business books, computer systems records</li>
-      <li>Explosives</li>
-      <li>Loss by theft during or after fire</li>
-      <li>Loss/damage from own fermentation, natural heating or spontaneous combustion</li>
-    </ul>
-    <h3>Special Perils (extensions, extra premium)</h3>
-    <p>Aircraft Damage · Earthquake and Volcanic Eruption · Storm Tempest · Flood Damage · Explosion · Impact Damage · Bursting/Overflowing of Water Tanks, Apparatus or Pipes · Riot, Strike and Malicious Damage · Electrical Installation Clause B · Bush or Lallang Fire · Subsidence and Landslip · Spontaneous Combustion · Damage by Falling Trees or Branches and Objects Therefrom · Sprinkler Leakage · Smoke Damage.<span class="pgref">p.8</span></p>
-  </div>
-
-  <div class="card">
-    <h2>All Risks</h2>
-    <p>Wider than fire and special perils — covers any <b>accidental damage</b> as well as <b>theft</b>. Some policies are on a "named perils" basis; others cover "any physical loss or damage by a misfortune not specifically excluded." Insures specific property, especially articles of value (jewellery, watches, cameras, artworks, antiques, collectibles). Sum insured usually on an <b>agreed value</b> basis.<span class="pgref">p.8</span></p>
-    <h3>Main Exclusions</h3>
-    <ul>
-      <li>Riot, strike, civil commotion, earthquake or volcanic eruption</li>
-      <li>Wear and tear, depreciation, gradual deterioration, moth, vermin, cleaning/restoring process</li>
-      <li>Scratching/breakage of lenses, glass or brittle substances; mechanical/electrical breakdown</li>
-      <li>Confiscation/detention by customs or official authorities</li>
-      <li>Theft by deception</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>Business Interruption — Formulas</h2>
-    <p>Covers loss of <b>profits</b> while premises are rebuilt/repaired; replaces lost income from cessation of production during restoration. Indemnity = cash payment based on a formula taking into account loss of gross profit from reduced turnover and the additional (increased) cost of working to minimise the loss.<span class="pgref">pp.8–9</span></p>
-    <div class="highlight">
-      <b>Gross Profit</b> = (Turnover + closing stock + work in progress) − (Opening stock + work in progress + uninsured working expenses)<br><br>
-      <b>Uninsured Working Expenses</b> = purchases, cost of transport, advertisement, water and electricity, etc.<br><br>
-      <b>Indemnity Period</b> = from date of material damage to no later than the specified number of months.<br><br>
-      <b>Sum Insured</b> = GP × (Indemnity Period in months ÷ 12). <i>Example: IP = 18 months → SI = Annual GP × 18/12.</i>
-    </div>
-    <h3>Excluded losses</h3>
-    <ul>
-      <li>Loss of production from industrial action or sabotage</li>
-      <li>Cost of recovering lost reputation</li>
-      <li>Loss of customers or business</li>
-      <li>Loss of key personnel or skilled manpower</li>
-      <li>Loss due to bankruptcy or closure of business</li>
-      <li>Loss of goodwill, copyright, trademarks and economic losses</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>Houseowners Insurance</h2>
-    <p>Covers <b>buildings</b> occupied as private dwelling houses, flats and apartments (residential only), including fixtures/fittings, garages, outbuildings, walls, gates and fences — against specified/named perils.<span class="pgref">pp.9–10</span></p>
-    <h3>Specified Perils (1–11)</h3>
-    <ul>
-      <li>1. Fire, Lightning, Thunderbolt and Subterranean Fire</li>
-      <li>2. Bursting/Overflowing of Domestic Water Tanks, Apparatus and/or Pipes</li>
-      <li>3. Theft by actual, forcible and violent means</li>
-      <li>4. Explosion</li>
-      <li>5. Earthquake and Volcanic Eruption</li>
-      <li>6. Aircraft and other aerial devices and/or articles dropped therefrom</li>
-      <li>7. Impact with buildings by road vehicles or animals not belonging to/under control of the Insured or family</li>
-      <li>8. Hurricane, Cyclone, Typhoon, Windstorm</li>
-      <li>9. Flood (excluding loss/damage by subsidence or landslip)</li>
-      <li>10. Rent up to <b>10% of total sum insured</b> if building rendered uninhabitable by an insured peril</li>
-      <li>11. Public Liability up to <b>RM50,000</b> including legal expenses with insurer's consent</li>
-    </ul>
-    <h3>Main Exclusions</h3>
-    <ul>
-      <li>Hurricane/cyclone/typhoon/windstorm damage to buildings under construction, reconstruction or repair; metal smoke stacks, awnings, blinds, signs, outdoor fixtures/fittings incl. gates &amp; fences</li>
-      <li>Subsidence and landslip except where occasioned by earthquake or volcanic eruption</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>Householders Insurance</h2>
-    <p>Covers <b>household goods and personal effects</b> kept in the private dwelling. Total value of jewellery, gold and silver articles normally restricted to <b>one-third</b> of the total sum insured on contents. Scope = items 1–11 above <b>plus</b>:<span class="pgref">pp.10–11</span></p>
-    <ul>
-      <li>12. Property temporarily removed but remaining in Malaysia — up to <b>15%</b> of total SI on contents</li>
-      <li>13. Property in transit or on the person (excluding earthquake, volcanic eruption, hurricane, cyclone, typhoon, windstorm, flood) — up to <b>15%</b> of total SI on contents</li>
-      <li>14. Breakage of Mirrors (excluding hand mirrors)</li>
-      <li>15. Fatal injury causing death (within 3 months) — up to <b>RM10,000 or one half of total SI on contents, whichever is lower</b></li>
-      <li>16. Loss/damage by insured perils to servants' clothing and personal effects</li>
-    </ul>
-    <h3>Main Exclusions</h3>
-    <ul>
-      <li>Subsidence or landslip except if occasioned by earthquake or volcanic eruption</li>
-      <li>Loss/damage to contents from own fermentation, natural heating, spontaneous combustion</li>
-    </ul>
-    <h3>Optional Extensions</h3>
-    <table>
-      <tr><th>Houseowners (building only)</th><th>Householders (contents only)</th><th>Both</th></tr>
-      <tr>
-        <td>Plate glass exceeding RM500 per piece; Alterations, repairs and additions</td>
-        <td>Un-occupancy in excess of 90 days; Full theft cover (without actual, forcible and violent means)</td>
-        <td>Riot, Strike &amp; Malicious Damage; Subsidence &amp; Landslip; Increased Limits to Public Liability</td>
-      </tr>
-    </table>
-  </div>
-
-  <div class="card">
-    <h2>Burglary Insurance</h2>
-    <p>Covers theft usually arising from <b>violent entry into or exit from</b> premises — business premises property (stocks, materials-in-trade, furniture, office equipment, plant &amp; machinery, employees' personal effects). Damage to premises following a burglary/housebreaking is covered <b>even if nothing was stolen</b>.<span class="pgref">pp.11–12</span></p>
-    <h3>Two bases</h3>
-    <ul>
-      <li><b>Full Value</b> — actual total value; for high-value, easily disposable goods removable in one attempt.</li>
-      <li><b>First Loss</b> — maximum probable loss for heavy/bulky property difficult to remove entirely; a percentage of full value. A <b>lower percentage (e.g., 20%) attracts a higher premium</b> than a higher percentage (e.g., 50%) as the level of exposure is reduced.</li>
-    </ul>
-    <h3>Main Exclusions</h3>
-    <ul>
-      <li>Depreciation, consequential loss, loss of market, losses discovered at stock-taking</li>
-      <li>Loss/damage by fire or explosion</li>
-      <li>Loss/damage by or in collusion with insured, household members, employees, servants or any person lawfully on premises</li>
-      <li>Loss/damage when premises left vacant or abandoned</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ MARINE ============ -->
-<section class="view" id="view-marine">
-  <div class="card">
-    <h2>7.4 Marine Insurance — Background</h2>
-    <p>One of the earliest forms of insurance, beginning at <b>Edward Lloyd's Coffee House</b> — the meeting place for the shipping industry to insure cargoes and ships and for those willing to underwrite. This led to <b>Lloyd's of London</b> and related shipping/insurance businesses. Marine insurers cover known quantifiable risks: hull and machinery for shipowners, and cargo for cargo owners.<span class="pgref">p.12</span></p>
-    <table>
-      <tr><th>Subject Matter</th><th>Potential Exposure</th></tr>
-      <tr><td>Hull and Machinery</td><td>Sinking, stranding, grounding or capsizing; collision liability</td></tr>
-      <tr><td>Cargo and Freight</td><td>Loss/damage by perils of the sea, fire, theft and pilferage incl. loading, unloading and temporary storage</td></tr>
-      <tr><td>Ship Builders' Risks</td><td>Loss/damage to vessel in the course of construction</td></tr>
-    </table>
-  </div>
-
-  <div class="card">
-    <h2>Marine Hull Insurance &amp; ¾ Collision Liability</h2>
-    <p>Covers loss/damage to the vessel and machinery from maritime perils, salvage costs and limited property damage liability. Terms in <b>Institute Time Clauses – Hulls</b>. Ship Builders' Risk policies protect vessels during construction until ready for operation.<span class="pgref">p.12</span></p>
-    <p>Hull insurance covers only <b>¾ of collision liability</b> (the other <b>¼</b> is paid by Protection &amp; Indemnity Clubs). The maximum recovery under hull policies — including damage to the insured ship and liability for damage it caused — is the <b>insured value of the ship</b>.<span class="pgref">p.13</span></p>
-    <h3>Protection &amp; Indemnity (P&amp;I)</h3>
-    <p>P&amp;I Clubs cover broader, indeterminate risks — third party liabilities marine insurers usually do not cover: a carrier's liability to a cargo-owner, a shipowner's liability after collision, environmental pollution, and P&amp;I war risk (legal liability from acts of war affecting the ship).</p>
-    <h3>Worked Example</h3>
-    <table>
-      <tr><th></th><th>Vessel A</th><th>Vessel B</th></tr>
-      <tr><td>Per cent to blame</td><td>75%</td><td>25%</td></tr>
-      <tr><td>Own damage</td><td>$100,000</td><td>$200,000</td></tr>
-      <tr><td>Liability to other vessel</td><td>$150,000 (75% × $200,000)</td><td>$25,000 (25% × $100,000)</td></tr>
-      <tr><td>Net settlement</td><td colspan="2">$125,000 paid to B</td></tr>
-      <tr><td>Underwriter's pay (¾)</td><td>$112,500 (¾ × $150,000)</td><td>$18,750 (¾ × $25,000)</td></tr>
-      <tr><td>P&amp;I pays (¼)</td><td>$37,500 (¼ × $150,000)</td><td>$6,250 (¼ × $25,000)</td></tr>
-    </table>
-    <p>Each collision liability underwriter reimburses its share of each vessel's gross liability to the other vessel. Responsibility is determined with reference to the <b>International Regulations for the Prevention of Collisions at Sea</b>; apportionment is based on the causative importance of breaches.</p>
-  </div>
-
-  <div class="card">
-    <h2>Marine Cargo Insurance</h2>
-    <p>Marine cargo may take the following forms when using sea or inland waterway transportation:</p>
-    <p><b>Free on Board (FOB)</b> — risk passes to the buyer, including payment of all transportation and insurance cost, once delivered on board the ship by the seller.<span class="pgref">p.13</span></p>
-  </div>
-</section>
-
-<!-- ============ FLASHCARDS ============ -->
+<!-- ================= FLASHCARDS ================= -->
 <section class="view" id="view-flashcards">
   <div class="card">
     <h2>Flashcards</h2>
     <div class="fc-controls">
       <select id="fcFilter">
-        <option value="all">All cards</option>
-        <option value="Motor">Motor only</option>
-        <option value="Property">Property only</option>
-        <option value="Marine">Marine only</option>
-        <option value="General">General only</option>
+        <option value="all">All chapters</option>
+        <option value="Ch7">Chapter 7 only</option>
+        <option value="Ch8">Chapter 8 only</option>
+        <option value="Ch9">Chapter 9 only</option>
       </select>
       <button class="btn ghost" id="fcShuffle">🔀 Shuffle</button>
       <button class="btn ghost" id="fcReset">↺ Reset progress</button>
     </div>
     <div class="quiz-score" id="fcCounter">Card 1 of 1</div>
-
     <div class="flashcard" id="flashcard">
       <div class="fc-inner">
         <div class="fc-face fc-front">
@@ -504,7 +575,6 @@ footer{max-width:1100px;margin:24px auto 0;text-align:center;font-size:.7rem;col
         </div>
       </div>
     </div>
-
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn ghost" id="fcPrev">← Prev</button>
       <button class="btn" id="fcKnown" style="background:linear-gradient(135deg,#16a34a,#22c55e);color:#06280f">✓ Known</button>
@@ -514,10 +584,10 @@ footer{max-width:1100px;margin:24px auto 0;text-align:center;font-size:.7rem;col
   </div>
 </section>
 
-<!-- ============ QUIZ ============ -->
+<!-- ================= QUIZ ================= -->
 <section class="view" id="view-quiz">
   <div class="card">
-    <h2>Practice Quiz</h2>
+    <h2>Practice Quiz — All Chapters</h2>
     <div class="quiz-score" id="quizScore">Score: 0 / 0</div>
     <div id="quizContainer"></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
@@ -526,44 +596,68 @@ footer{max-width:1100px;margin:24px auto 0;text-align:center;font-size:.7rem;col
   </div>
 </section>
 
-<!-- ============ NUMBERS ============ -->
+<!-- ================= NUMBERS ================= -->
 <section class="view" id="view-numbers">
   <div class="card">
-    <h2>🔢 High-Yield Numbers Sheet</h2>
-    <p>Memorise these — they are the most examinable figures in Chapter 7.</p>
-    <table class="numbers">
+    <h2>🔢 Master Numbers Sheet — All Chapters</h2>
+    <h3>Chapter 7</h3>
+    <table>
       <tr><th>Item</th><th>Figure</th></tr>
-      <tr><td>RTA fine</td><td>≤ RM1,000</td></tr>
-      <tr><td>RTA imprisonment</td><td>≤ 3 months</td></tr>
-      <tr><td>Licence disqualification</td><td>12 months</td></tr>
+      <tr><td>RTA fine / imprisonment / disqualification</td><td>≤ RM1,000 / ≤ 3 months / 12 months</td></tr>
       <tr><td>Section B property damage limit</td><td>RM3 million any one claim</td></tr>
       <tr><td>Third Party Fire &amp; Theft premium</td><td>75% of comprehensive</td></tr>
       <tr><td>Compulsory excess (Endorsement 2(f))</td><td>RM400</td></tr>
       <tr><td>Flood extension</td><td>0.5% of SI / min RM15</td></tr>
       <tr><td>Glass extension</td><td>15% of glass value / min RM30</td></tr>
-      <tr><td>Strike, riot, civil commotion</td><td>0.3% of SI / min RM5</td></tr>
+      <tr><td>SRCC extension</td><td>0.3% of SI / min RM5</td></tr>
       <tr><td>Additional named driver</td><td>RM10 each</td></tr>
       <tr><td>All drivers (company car)</td><td>RM50 per vehicle</td></tr>
       <tr><td>Passenger liability</td><td>25% of TP premium (+RM10 per seat &gt;5 incl. driver)</td></tr>
       <tr><td>Passenger negligence</td><td>RM7.50 per vehicle</td></tr>
-      <tr><td>Houseowners rent benefit</td><td>up to 10% of total SI</td></tr>
-      <tr><td>Houseowners public liability</td><td>up to RM50,000</td></tr>
-      <tr><td>Householders jewellery cap</td><td>1/3 of total SI on contents</td></tr>
-      <tr><td>Householders property removed/in transit</td><td>15% of SI on contents</td></tr>
-      <tr><td>Householders fatal injury</td><td>RM10,000 or ½ of SI (lower)</td></tr>
-      <tr><td>Houseowners plate glass extension</td><td>exceeding RM500 per piece</td></tr>
-      <tr><td>Householders un-occupancy</td><td>in excess of 90 days</td></tr>
+      <tr><td>Houseowners rent / public liability</td><td>up to 10% of SI / up to RM50,000</td></tr>
+      <tr><td>Householders jewellery cap / removed / fatal</td><td>1/3 of SI / 15% of SI / RM10,000 or ½ SI</td></tr>
+      <tr><td>Plate glass / un-occupancy extensions</td><td>&gt; RM500 per piece / &gt; 90 days</td></tr>
       <tr><td>Hull collision liability</td><td>¾ (P&amp;I pays ¼)</td></tr>
+    </table>
+    <h3>Chapter 8</h3>
+    <table>
+      <tr><th>Item</th><th>Figure</th></tr>
+      <tr><td>Motor Tariff / Fire Tariff</td><td>1978 / RFT 2000</td></tr>
+      <tr><td>Basic premium (ABC example)</td><td>304.20 + 26.00 × 299 = RM8,078.20</td></tr>
+      <tr><td>SRCC / windscreen / flood rates</td><td>0.30% / 15% / 0.50%</td></tr>
+      <tr><td>Passenger liability / all drivers / service tax / stamp</td><td>25% TP / RM50 / 6% / RM10</td></tr>
+      <tr><td>Fire basic rate (Trade 2124, Class 1A)</td><td>0.190%</td></tr>
+      <tr><td>Fire extensions</td><td>RSMD 0.014% / water tanks 0.005% / electrical 0.056% / flood 0.086%</td></tr>
+      <tr><td>Motor e-Cover Note year</td><td>2005</td></tr>
+      <tr><td>Certificate surrender after cancellation</td><td>within 7 days</td></tr>
+      <tr><td>Marine Insurance Act / RTA certificate provision</td><td>1906 s.22 / RTA 1987 s.91(4)</td></tr>
+    </table>
+    <h3>Chapter 9</h3>
+    <table>
+      <tr><th>Item</th><th>Figure</th></tr>
+      <tr><td>Motor notification (not disabled / hospitalised)</td><td>7 days / 30 days</td></tr>
+      <tr><td>General claim notice period</td><td>14–30 days (policy)</td></tr>
+      <tr><td>Acknowledgement letter</td><td>7 days</td></tr>
+      <tr><td>MIB Principal Agreement</td><td>15 January 1968</td></tr>
+      <tr><td>MIB judgment satisfaction / substituted agreement</td><td>28 days / 1 January 1992</td></tr>
+      <tr><td>Knock-for-Knock signed / revised</td><td>1987 / June 2001</td></tr>
+      <tr><td>Centralised Database (MRC)</td><td>2001</td></tr>
+      <tr><td>Claims Guidelines</td><td>February 1995 (JPI/GPI14)</td></tr>
+      <tr><td>Adjuster assignment (major towns / others)</td><td>7 / 14 days</td></tr>
+      <tr><td>Adjuster report / insurer approval</td><td>7 days each</td></tr>
+      <tr><td>Payment (reimbursable / &lt;RM1m / &gt;RM1m)</td><td>7 / 14 / 21 days</td></tr>
+      <tr><td>Repudiation</td><td>14 days</td></tr>
+      <tr><td>Average formula</td><td>(SI ÷ Value at risk) × Loss</td></tr>
     </table>
   </div>
 </section>
 
 </main>
 
-<footer>Built strictly from “General Chapter 7.pdf” · No external content added</footer>
+<footer>Built strictly from General Chapter 7, 8 &amp; 9 PDFs · No external content added</footer>
 
 <script>
-/* ---------- NAVIGATION ---------- */
+/* ---------- NAV ---------- */
 const navButtons=document.querySelectorAll('nav button');
 const views=document.querySelectorAll('.view');
 navButtons.forEach(btn=>{
@@ -576,49 +670,64 @@ navButtons.forEach(btn=>{
   });
 });
 
-/* ---------- FLASHCARD DATA (from PDF only) ---------- */
+/* ---------- FLASHCARDS ---------- */
 const CARDS=[
-{t:"General",q:"What is General Insurance?",a:"All insurance business other than life insurance.",p:"p.1"},
-{t:"General",q:"Under which Act must a Malaysian insurer be authorised for general insurance?",a:"Financial Services Act 2013 (FSA).",p:"p.1"},
-{t:"General",q:"What is the purpose of general insurance?",a:"Indemnification of financial loss — to restore a policy owner to the same financial position held immediately before the loss.",p:"p.1"},
-{t:"General",q:"How is general insurance broadly segregated?",a:"Into motor and non-motor.",p:"p.1"},
-{t:"Motor",q:"Which Act regulates motor vehicles and compulsory insurance in Malaysia?",a:"Road Transport Act 1987 (RTA).",p:"p.1"},
-{t:"Motor",q:"What does Section 90(1) of the RTA state?",a:"It is unlawful to use, or cause/permit another to use, a motor vehicle unless a policy of insurance or other security is in force in respect of third party risks.",p:"p.1"},
-{t:"Motor",q:"Penalty under Section 90(2) RTA?",a:"Fine not exceeding RM1,000 or 3 months imprisonment; the court may also disqualify from holding a driving licence for 12 months from conviction.",p:"p.1"},
-{t:"Motor",q:"Minimum cover required by law — Section 91(b) RTA?",a:"Liability for death or bodily injury to any person caused by/arising out of use of the vehicle or land implement on a road, issued by an authorised insurer.",p:"p.2"},
-{t:"Motor",q:"How does the RTA define a 'road'?",a:"Any public road and any other road to which the public has access (including private roads), plus bridges, tunnels, lay-bys, ferry facilities, interchanges, roundabouts, traffic islands, dividers, lanes, toll plazas, service areas, and roads under construction.",p:"p.2"},
-{t:"Motor",q:"Why is motor insurance compulsory by law?",a:"(1) To make available funds to compensate road accident victims; (2) to ensure funds are readily available when courts award damages; (3) to ease the Government's financial burden and protect national interest.",p:"p.1"},
-{t:"Motor",q:"The four types of motor insurance coverage, narrowest to widest?",a:"Act Cover → Third Party → Third Party Fire & Theft → Comprehensive.",p:"p.3"},
-{t:"Motor",q:"Why is Act Cover not sold as a standalone policy in Malaysia?",a:"Low premiums and high risk of providing unlimited third party liability for bodily injury claims; it is provided together with third party insurance.",p:"p.3"},
-{t:"Motor",q:"Third Party, Fire & Theft premium rate?",a:"75% of the premium charged for comprehensive insurance.",p:"p.3"},
-{t:"Motor",q:"Section A of a Private Car Comprehensive policy — what is covered?",a:"Accidental collision/overturning; collision/overturning from mechanical breakdown or wear & tear; impact by falling objects (no nature peril); fire, explosion, lightning; burglary/housebreaking/theft; malicious act; transit by road/rail/inland waterway and direct sea route Penang–mainland.",p:"p.4"},
-{t:"Motor",q:"Section B of Private Car Comprehensive — liability limits?",a:"Death or bodily injury — unlimited liability; damage to property — limited to RM3 million any one claim.",p:"p.4"},
-{t:"Motor",q:"Main exclusions of Private Car Comprehensive?",a:"Passenger injury for hire/reward or in employment; flood/typhoon/hurricane/storm/tempest/volcanic eruption/earthquake/landslide/landslip/subsidence/nature convulsion; motor sport/competition (other than treasure hunts)/reliability trials/hill climbing/rallies; claims & legal costs outside Malaysia, Singapore or Brunei.",p:"p.4"},
-{t:"Motor",q:"Compulsory Excess — Endorsement 2(f)?",a:"Additional RM400 for any Section A claim (other than fire or theft) if driven by: a person under 21; provisional/probationary licence holder; a non-named driver; or the named driver under 21 and/or provisional/probationary holder.",p:"p.5"},
-{t:"Motor",q:"Two additional exclusions in Commercial Vehicle Insurance?",a:"(1) Damage caused by overloading or strain; (2) damage caused by explosion of any boiler forming part of/attached to/on the insured vehicle.",p:"p.5"},
-{t:"Motor",q:"When is liability to passengers compulsory in Malaysia?",a:"Only for: (i) passengers carried for hire or reward (public/private buses, coaches, taxis); (ii) passengers carried by reason of/pursuant to a contract of employment with the insured.",p:"pp.5–6"},
-{t:"Motor",q:"What is Motor Trade insurance also called, and who takes it out?",a:"'Road risk' insurance — taken out by motor traders in manufacture, repair and dealership of motor vehicles.",p:"p.6"},
-{t:"Property",q:"Basic fire insurance policy covers what?",a:"Fire, lightning and domestic explosion.",p:"p.7"},
-{t:"Property",q:"Name five main exclusions under a basic fire policy.",a:"Any five of: earthquake/volcanic eruption/nature convulsion; typhoon/hurricane/tornado; burning by order of public authority; subterranean fire; explosion other than illuminating/domestic gas; burning of forest/bush/lallang/jungle or land clearing; goods in trust/commission; bullion/unset precious stones; manuscripts/plans/drawings/designs; securities/documents/stamps/coins/currency/books/computer records; explosives; theft during/after fire; own fermentation/natural heating/spontaneous combustion.",p:"p.7"},
-{t:"Property",q:"What does All Risks insurance cover beyond fire & special perils?",a:"Any 'accidental damage' as well as 'theft'. It insures specific articles of value, usually on an 'agreed value' basis.",p:"p.8"},
-{t:"Property",q:"Business Interruption — Gross Profit formula?",a:"(Turnover + closing stock + work in progress) − (Opening stock + work in progress + uninsured working expenses).",p:"p.9"},
-{t:"Property",q:"Business Interruption — Sum Insured formula?",a:"SI = Annual Gross Profit × (Indemnity Period in months ÷ 12). Example: IP 18 months → SI = Annual GP × 18/12.",p:"p.9"},
-{t:"Property",q:"List four losses excluded by Business Interruption insurance.",a:"Any four of: industrial action/sabotage; cost of recovering lost reputation; loss of customers/business; loss of key personnel/skilled manpower; bankruptcy/closure; loss of goodwill/copyright/trademarks/economic losses.",p:"p.9"},
-{t:"Property",q:"Houseowners insurance covers what property?",a:"Buildings occupied as private dwelling houses, flats and apartments used solely for residential purposes, incl. fixtures/fittings, garages, outbuildings, walls, gates and fences.",p:"pp.9–10"},
-{t:"Property",q:"Houseowners — rent benefit and public liability limits?",a:"Rent up to 10% of total sum insured if the building is rendered uninhabitable by an insured peril; Public Liability up to RM50,000 including legal expenses with insurer's consent.",p:"p.10"},
-{t:"Property",q:"Householders insurance — jewellery/gold/silver restriction?",a:"Normally restricted to one-third of the total sum insured on contents.",p:"p.10"},
-{t:"Property",q:"Householders — property temporarily removed / in transit limits?",a:"Up to 15% of the total sum insured on contents (property remaining in Malaysia; and property in transit or on the person excluding earthquake/volcanic eruption/hurricane/cyclone/typhoon/windstorm/flood).",p:"pp.10–11"},
-{t:"Property",q:"Householders — fatal injury benefit?",a:"Fatal injury causing death within 3 months — up to RM10,000 or one half of total sum insured on contents, whichever is lower.",p:"p.11"},
-{t:"Property",q:"Burglary insurance — Full Value vs First Loss?",a:"Full Value = actual total value, used for high-value, easily disposable goods. First Loss = maximum probable loss, a percentage of full value, for heavy/bulky property. A lower percentage (e.g. 20%) attracts a HIGHER premium than a higher percentage (e.g. 50%).",p:"pp.11–12"},
-{t:"Property",q:"List four main exclusions under Burglary insurance.",a:"Depreciation/consequential loss/loss of market/stock-taking losses; loss/damage by fire or explosion; loss/damage by or in collusion with insured/household/employees/servants/persons lawfully on premises; loss/damage when premises left vacant or abandoned.",p:"p.12"},
-{t:"Marine",q:"Where did marine insurance have its beginnings?",a:"Edward Lloyd's Coffee House — the meeting place for the shipping industry, which led to Lloyd's of London.",p:"p.12"},
-{t:"Marine",q:"Marine hull insurance — what fraction of collision liability is covered?",a:"¾ (three-quarters); the remaining ¼ is paid by Protection & Indemnity (P&I) Clubs.",p:"p.13"},
-{t:"Marine",q:"What is the maximum recovery under a hull policy?",a:"The insured value of the ship (including own damage and liability for damage caused).",p:"p.13"},
-{t:"Marine",q:"What risks do P&I Clubs cover?",a:"Broader, indeterminate third party risks marine insurers usually don't cover: carrier's liability to cargo-owner, shipowner's liability after collision, environmental pollution, and P&I war risk (legal liability from acts of war affecting the ship).",p:"p.13"},
-{t:"Marine",q:"What is FOB?",a:"Free on Board — risk passes to the buyer, including payment of all transportation and insurance cost, once delivered on board the ship by the seller.",p:"p.13"}
+/* CH7 */
+{c:"Ch7",q:"What is General Insurance?",a:"All insurance business other than life insurance. Authorised under Financial Services Act 2013 (FSA). Purpose: indemnify financial loss.",p:"p.1"},
+{c:"Ch7",q:"Section 90(1) RTA 1987?",a:"Unlawful to use/cause/permit use of a motor vehicle unless a policy of insurance or other security is in force for third party risks.",p:"p.1"},
+{c:"Ch7",q:"Penalty under s.90(2) RTA?",a:"Fine ≤ RM1,000 or ≤ 3 months imprisonment; court may disqualify licence for 12 months from conviction.",p:"p.1"},
+{c:"Ch7",q:"Minimum cover under s.91(b) RTA?",a:"Liability for death or bodily injury to any person caused by/arising out of use of the vehicle on a road, issued by an authorised insurer.",p:"p.2"},
+{c:"Ch7",q:"Four motor coverage types (narrowest→widest)?",a:"Act Cover → Third Party → Third Party Fire & Theft → Comprehensive.",p:"p.3"},
+{c:"Ch7",q:"Why is Act Cover not sold standalone?",a:"Low premiums and high risk of unlimited third party bodily injury claims; provided with third party insurance.",p:"p.3"},
+{c:"Ch7",q:"TP Fire & Theft premium rate?",a:"75% of the premium charged for comprehensive insurance.",p:"p.3"},
+{c:"Ch7",q:"Section B third party liability limits?",a:"Death/bodily injury — unlimited; property damage — RM3 million any one claim.",p:"p.4"},
+{c:"Ch7",q:"Compulsory Excess Endorsement 2(f)?",a:"Additional RM400 for Section A claims (other than fire/theft) if driver: under 21, provisional/probationary, non-named, or named driver under 21 and/or provisional.",p:"p.5"},
+{c:"Ch7",q:"When is passenger liability compulsory?",a:"Only for passengers carried for hire or reward (buses, coaches, taxis) and passengers carried under a contract of employment with the insured.",p:"pp.5–6"},
+{c:"Ch7",q:"Motor Trade insurance — what is it?",a:"'Road risk' insurance for motor traders (manufacture, repair, dealership); indemnity only while on road or temporarily garaged during a journey within boundaries and on insured's premises.",p:"p.6"},
+{c:"Ch7",q:"Basic fire policy covers?",a:"Fire, lightning and domestic explosion.",p:"p.7"},
+{c:"Ch7",q:"All Risks — scope and basis?",a:"Any accidental damage + theft; covers articles of value; usually on agreed value basis.",p:"p.8"},
+{c:"Ch7",q:"Business Interruption — Gross Profit formula?",a:"(Turnover + closing stock + WIP) − (Opening stock + WIP + uninsured working expenses).",p:"p.9"},
+{c:"Ch7",q:"Business Interruption — Sum Insured formula?",a:"Annual GP × (Indemnity Period months ÷ 12). E.g. IP 18 → GP × 18/12.",p:"p.9"},
+{c:"Ch7",q:"Houseowners — rent and public liability limits?",a:"Rent up to 10% of total SI; public liability up to RM50,000 incl. legal expenses with insurer's consent.",p:"p.10"},
+{c:"Ch7",q:"Householders — jewellery restriction?",a:"Jewellery/gold/silver normally restricted to one-third of total SI on contents.",p:"p.10"},
+{c:"Ch7",q:"Burglary — Full Value vs First Loss?",a:"Full Value = actual total value (high-value disposable goods). First Loss = max probable loss, a % of full value; a lower % attracts a HIGHER premium as exposure reduces.",p:"pp.11–12"},
+{c:"Ch7",q:"Hull collision liability split?",a:"Hull covers ¾; P&I Clubs cover ¼. Max recovery = insured value of ship.",p:"p.13"},
+{c:"Ch7",q:"FOB?",a:"Free on Board — risk and transport/insurance cost pass to buyer once goods are delivered on board by seller.",p:"p.13"},
+/* CH8 */
+{c:"Ch8",q:"Define underwriting.",a:"Selecting risks, classifying by insurability, assigning appropriate rates — includes rejecting non-qualifying risks. Underwriter refers to Underwriting Guide.",p:"p.1"},
+{c:"Ch8",q:"Three steps of the underwriting process?",a:"(1) Evaluation, assessment & selection; (2) Pricing to charge premiums commensurate with risk; (3) Establish policy coverage terms and conditions.",p:"p.1"},
+{c:"Ch8",q:"Preferred vs referred risks?",a:"Preferred = good claims record (e.g. motor: older experienced married males >30). Referred = hazardous characteristics requiring survey (e.g. fire furniture/wood-working).",p:"p.2"},
+{c:"Ch8",q:"Why are some risks declined?",a:"High risk exposures — e.g. taxis, tour coaches, express buses (accumulation); aviation (catastrophic). Pooled under Malaysian Motor Insurance Pool and Malaysian Aviation Pool.",p:"p.2"},
+{c:"Ch8",q:"Four gross premium components?",a:"Risk premium; expenses/commission/brokerage; contingency or security; margin of profit.",p:"p.2"},
+{c:"Ch8",q:"Two tariffs enforced by PIAM?",a:"Malaysian Motor Insurance Tariff (1978) and Revised Fire Tariff RFT 2000.",p:"pp.2–3"},
+{c:"Ch8",q:"Motor basic premium formula (ABC example)?",a:"RM304.20 (3050cc band) + RM26.00 × 299 = RM8,078.20.",p:"p.3"},
+{c:"Ch8",q:"Motor extra-benefit rates used in ABC example?",a:"SRCC 0.30% SI; windscreen 15%; flood 0.50% SI; passenger liability 25% of TP premium; all drivers RM50; service tax 6%; stamp duty RM10.",p:"pp.3–4"},
+{c:"Ch8",q:"Fire basic rate — Trade 2124, Construction 1A?",a:"0.190%. Extensions: RSMD 0.014%, water tanks 0.005%, electrical 0.056%, flood 0.086% of SI.",p:"pp.4–5"},
+{c:"Ch8",q:"Reinsurance — five benefits?",a:"Geographical spread; protects solvency margin; increases underwriting capacity; financial & operational stability; cash flow & asset management.",p:"p.6"},
+{c:"Ch8",q:"Which class does NOT use a proposal form?",a:"Marine cargo — invoice, purchase order and shipper's receipt provide sufficient info.",p:"p.7"},
+{c:"Ch8",q:"Motor e-Cover Note — when introduced?",a:"2005, as part of e-Government; transmitted to JPJ for confirmation.",p:"p.7"},
+{c:"Ch8",q:"Certificate surrender after cancellation?",a:"Within 7 days to insurer; if lost/destroyed, statutory declaration — failure is an offence.",p:"p.7"},
+{c:"Ch8",q:"Policy form — legal requirement?",a:"Must be stamped under the Stamp Act; otherwise inadmissible as evidence in court. Tariff wording mandatory for fire and motor.",p:"p.8"},
+{c:"Ch8",q:"Which contracts are NOT annual/renewable?",a:"Contractors'/erection all risks and marine cargo insurance.",p:"p.8"},
+{c:"Ch8",q:"Renewal notice — legal obligation?",a:"None on insurer to remind; insurers usually invite renewal to retain business. Onus on insured to disclose material changes (renewal = new contract).",p:"p.8"},
+/* CH9 */
+{c:"Ch9",q:"Four steps in claims process?",a:"Notification of loss → Registration of Claims → Verification of Claims → Offer and Discharge.",p:"p.1"},
+{c:"Ch9",q:"Motor claim notification timelines (MTN 9/2007)?",a:"Within 7 days if not disabled/hospitalised; within 30 days if disabled & hospitalised; longer period allowed with specific proof.",p:"pp.1–2"},
+{c:"Ch9",q:"Registration — acknowledgement timeline?",a:"Acknowledgement letter issued within 7 days of claim registration.",p:"p.2"},
+{c:"Ch9",q:"Who investigates cause & quantum of loss?",a:"Registered independent loss adjusters appointed by insurers.",p:"p.3"},
+{c:"Ch9",q:"Fire claim documents?",a:"Photographs; technician's report; purchase invoices/repair bills/sales records; police report (extensive); fire brigade report (extensive).",p:"p.3"},
+{c:"Ch9",q:"Motor own damage claim documents?",a:"Police report; certified copy of vehicle registration card & road tax; certified copy of driving licence & IC of driver.",p:"p.4"},
+{c:"Ch9",q:"Four grounds for repudiation?",a:"(1) Not caused by insured peril; (2) not within scope; (3) policy void from breach of fundamental condition; (4) non-disclosure of material fact.",p:"p.4"},
+{c:"Ch9",q:"Define subrogation and salvage.",a:"Subrogation: insurer's right to step into insured's shoes against third party after paying. Salvage: insurer's equitable right to residual value after total loss payment.",p:"p.5"},
+{c:"Ch9",q:"Average formula?",a:"Claim payable = (Sum Insured ÷ Value at risk) × Loss. Applies to partial losses on underinsured property (except agreed value policies).",p:"p.5"},
+{c:"Ch9",q:"MIB — key dates and 28-day rule?",a:"Principal Agreement 15 January 1968; MIB pays judgment within 28 days if unsatisfied; Substituted Agreement after 1 January 1992 (incl. Sabah & Sarawak).",p:"pp.5–6"},
+{c:"Ch9",q:"Knock-for-Knock — origin and revised agreement?",a:"Signed 1987 in Malaysian Motor Tariff. Revised June 2001: insured not at fault may claim own damage from own insurer without losing NCD.",p:"pp.6–7"},
+{c:"Ch9",q:"What is the Centralised Database for Motor Repairs?",a:"2001, by Motordata Research Consortium; minimises subjectivity, improves transparency, reduces fraud/leakage from collusion between owner and repairer.",p:"pp.7–8"},
+{c:"Ch9",q:"Four claim dispute resolution channels?",a:"Negotiation, Arbitration (quantum), Mediation via FMB (binding on insurer, not insured), Litigation.",p:"pp.8–9"},
+{c:"Ch9",q:"Post-settlement actions?",a:"Terminate policy (total loss); reduce SI by loss for partial property losses — fire policy reinstatement clause reinstates SI with pro rata additional premium.",p:"p.9"},
+{c:"Ch9",q:"Claims Guidelines (1995) — key timelines?",a:"Ack 7 days; adjuster assign 7/14 days; adjuster report 7 days; approval 7 days; payment 7/14/21 days; repudiation 14 days.",p:"p.9"}
 ];
 
-/* ---------- FLASHCARD LOGIC ---------- */
 let deck=[],current=0,status={};
 const fcEl=document.getElementById('flashcard');
 const fcQ=document.getElementById('fcQuestion');
@@ -629,22 +738,21 @@ const fcFilter=document.getElementById('fcFilter');
 
 function buildDeck(){
   const f=fcFilter.value;
-  deck = f==='all'? [...CARDS] : CARDS.filter(c=>c.t===f);
-  current=0;
-  status={};
+  deck=f==='all'?[...CARDS]:CARDS.filter(c=>c.c===f);
+  current=0;status={};
   deck.forEach((_,i)=>status[i]='new');
-  renderCard(); updateProgress();
+  renderCard();updateProgress();
 }
 function renderCard(){
   if(!deck.length){fcQ.textContent='No cards.';fcA.textContent='';return;}
   fcEl.classList.remove('flipped');
   const c=deck[current];
-  fcQ.textContent=c.q; fcA.textContent=c.a; fcPage.textContent=c.p;
-  fcCounter.textContent=`Card ${current+1} of ${deck.length} • ${c.t} • Status: ${status[current]}`;
+  fcQ.textContent=c.q;fcA.textContent=c.a;fcPage.textContent=c.p+' · '+c.c;
+  fcCounter.textContent=`Card ${current+1} of ${deck.length} • ${c.c} • Status: ${status[current]}`;
 }
 function updateProgress(){
   const known=Object.values(status).filter(v=>v==='known').length;
-  const pct=deck.length? (known/deck.length*100):0;
+  const pct=deck.length?(known/deck.length*100):0;
   document.getElementById('barFill').style.width=pct+'%';
   document.getElementById('progTxt').textContent=`Flashcards mastered: ${known} / ${deck.length}`;
 }
@@ -658,65 +766,50 @@ document.getElementById('fcReset').onclick=()=>{buildDeck();};
 fcFilter.onchange=buildDeck;
 buildDeck();
 
-/* ---------- QUIZ DATA ---------- */
+/* ---------- QUIZ ---------- */
 const QUIZ=[
-{q:"Under Section 91(b) of the RTA, the minimum statutory cover is for:",
- o:["Property damage","Death or bodily injury","Fire and theft","All risks"],ans:1,
- e:"Section 91(b) RTA requires cover for death or bodily injury caused by/arising out of use of the vehicle on a road (p.2)."},
-{q:"Act Cover is not sold as a standalone policy in Malaysia because:",
- o:["It is illegal","Low premiums and high risk of unlimited third party bodily injury claims","Insurers prefer comprehensive only","It only covers property damage"],ans:1,
- e:"Low premiums and the high risk of providing unlimited third party liability for bodily injury claims (p.3)."},
-{q:"The premium for Third Party, Fire & Theft is what percentage of comprehensive premium?",
- o:["50%","60%","75%","90%"],ans:2,
- e:"The premium rate is 75% of the premium charged for comprehensive insurance (p.3)."},
-{q:"In a private car comprehensive policy, Section B property damage liability is limited to:",
- o:["RM1 million","RM2 million","RM3 million","Unlimited"],ans:2,
- e:"Damage to property is limited to RM3 million any one claim; death/bodily injury is unlimited (p.4)."},
-{q:"The compulsory excess under Endorsement 2(f) is:",
- o:["RM200","RM300","RM400","RM500"],ans:2,
- e:"An additional excess of RM400 applies for Section A claims (other than fire/theft) under specified driver conditions (p.5)."},
-{q:"Liability to passengers is compulsory in Malaysia for:",
- o:["All private cars","Passengers carried for hire or reward and those under a contract of employment","Only taxis","No vehicles"],ans:1,
- e:"It is not compulsory EXCEPT for passengers carried for hire or reward and those carried under a contract of employment with the insured (pp.5–6)."},
-{q:"The basic fire policy covers:",
- o:["Fire, lightning, domestic explosion","Flood and storm","Earthquake","Riot and strike"],ans:0,
- e:"The basic fire insurance policy covers fire, lightning and domestic explosion (p.7)."},
-{q:"In houseowners insurance, rent benefit is up to what percentage of total sum insured?",
- o:["5%","10%","15%","20%"],ans:1,
- e:"Rent up to 10% of the total sum insured if the building is rendered uninhabitable by an insured peril (p.10)."},
-{q:"In householders insurance, jewellery/gold/silver articles are normally restricted to what fraction of total sum insured on contents?",
- o:["One-quarter","One-third","One-half","Two-thirds"],ans:1,
- e:"Restricted to one-third of the total sum insured on contents (p.10)."},
-{q:"Under marine hull insurance, what fraction of collision liability is covered by the hull underwriter?",
- o:["¼","½","¾","Full"],ans:2,
- e:"Hull covers ¾; the remaining ¼ is paid by P&I Clubs (p.13)."},
-{q:"True or False: A 'road' under the RTA excludes private roads.",
- o:["True","False"],ans:1,
- e:"False — 'road' includes any other road to which the public has access, including private roads (p.2)."},
-{q:"True or False: Commercial vehicle policies include the exclusion 'death or bodily injury to any passenger carried for hire or reward'.",
- o:["True","False"],ans:1,
- e:"False — commercial vehicle policies do NOT include this private-car exclusion (p.6)."},
-{q:"True or False: All Risks insurance is narrower in scope than fire and special perils.",
- o:["True","False"],ans:1,
- e:"False — All Risks is wider, covering accidental damage and theft (p.8)."},
-{q:"True or False: Business interruption insurance covers loss of goodwill and trademarks.",
- o:["True","False"],ans:1,
- e:"False — loss of goodwill, copyright, trademarks and economic losses are excluded (p.9)."},
-{q:"True or False: Burglary insurance covers damage to premises following a burglary even if nothing was stolen.",
- o:["True","False"],ans:0,
- e:"True — damage to premises following burglary/housebreaking is covered even if no items were stolen (p.11)."},
-{q:"True or False: For burglary first loss basis, a lower percentage (e.g. 20%) attracts a higher premium than a higher percentage (e.g. 50%).",
- o:["True","False"],ans:0,
- e:"True — a lower percentage attracts a higher premium as the level of exposure is reduced (p.12)."},
-{q:"Annual Gross Profit = RM240,000; Indemnity Period = 18 months. What is the Sum Insured?",
- o:["RM240,000","RM300,000","RM360,000","RM400,000"],ans:2,
- e:"SI = GP × 18/12 = 240,000 × 1.5 = RM360,000 (p.9)."},
-{q:"Vessel A (75% to blame) causes $200,000 damage to Vessel B. Vessel A's liability to B is:",
- o:["$50,000","$100,000","$150,000","$200,000"],ans:2,
- e:"75% × $200,000 = $150,000. The hull underwriter pays ¾ = $112,500; P&I pays ¼ = $37,500 (p.13)."}
+/* Ch7 */
+{q:"Under s.91(b) RTA, minimum statutory cover is for:",o:["Property damage","Death or bodily injury","Fire and theft","All risks"],ans:1,e:"s.91(b) requires death/bodily injury cover arising from use of vehicle on a road (Ch7 p.2)."},
+{q:"Act Cover is not sold standalone in Malaysia because:",o:["It is illegal","Low premiums & high risk of unlimited TP bodily injury claims","Insurers prefer comprehensive","It only covers property"],ans:1,e:"Low premiums and high risk of unlimited TP liability; bundled with third party (Ch7 p.3)."},
+{q:"TP Fire & Theft premium as % of comprehensive?",o:["50%","60%","75%","90%"],ans:2,e:"75% of comprehensive premium (Ch7 p.3)."},
+{q:"Section B property damage limit under private car comprehensive?",o:["RM1m","RM2m","RM3m","Unlimited"],ans:2,e:"RM3 million any one claim; death/bodily injury is unlimited (Ch7 p.4)."},
+{q:"Compulsory excess under Endorsement 2(f)?",o:["RM200","RM300","RM400","RM500"],ans:2,e:"RM400 additional for Section A claims (other than fire/theft) under specified driver conditions (Ch7 p.5)."},
+{q:"Passenger liability compulsory in Malaysia for:",o:["All private cars","Hire/reward passengers and those under contract of employment","Only taxis","No vehicles"],ans:1,e:"Not compulsory EXCEPT hire/reward and contract-of-employment passengers (Ch7 pp.5–6)."},
+{q:"Basic fire policy covers:",o:["Fire, lightning, domestic explosion","Flood and storm","Earthquake","Riot and strike"],ans:0,e:"Basic fire cover = fire, lightning, domestic explosion (Ch7 p.7)."},
+{q:"Houseowners rent benefit % of SI?",o:["5%","10%","15%","20%"],ans:1,e:"Up to 10% of total SI if building uninhabitable by insured peril (Ch7 p.10)."},
+{q:"Householders jewellery cap as fraction of contents SI?",o:["1/4","1/3","1/2","2/3"],ans:1,e:"One-third of total SI on contents (Ch7 p.10)."},
+{q:"Marine hull covers what fraction of collision liability?",o:["¼","½","¾","Full"],ans:2,e:"¾; remaining ¼ by P&I Clubs (Ch7 p.13)."},
+/* Ch8 */
+{q:"Which is NOT part of the underwriting process?",o:["Establishing policy coverage terms","Pricing of insurance","Investigating and assessing loss","Evaluating and selecting risks"],ans:2,e:"Claims investigation is Ch9, not underwriting (Ch8 p.1)."},
+{q:"Why establish underwriting guidelines?",o:["I, III & IV only","II, III & IV only","I & IV only","I, II, III & IV"],ans:3,e:"All four: standards of acceptance, distinguishing hazardous, separate pools, and ranking preferred/referred/declined (Ch8 pp.1–2)."},
+{q:"Kevin cancels his motor policy — correct position?",o:["Only insurer can cancel","Return certificate within 7 days","Return policy document within 14 days","Destroy certificate within 21 days"],ans:1,e:"Must surrender certificate within 7 days of cancellation (Ch8 p.7)."},
+{q:"Premium fixed by tariff for which class?",o:["Employer's Liability","Private Motor","Personal Accident","Burglary"],ans:1,e:"Motor premium is tariff-fixed (Ch8 p.2)."},
+{q:"Which is NOT a direct benefit of reinsurance?",o:["Geographical spread","Protects solvency margin","Increases underwriting profitability","Increases underwriting capacity"],ans:2,e:"Benefits are spread, solvency, capacity, stability, cash flow — not 'profitability' (Ch8 p.6)."},
+{q:"Which RTA section requires the certificate in prescribed form?",o:["s.91(4)","s.94(1)","s.90(1)","s.90(4)"],ans:0,e:"s.91(4) — policy of no effect unless certificate issued/delivered (Ch8 p.7)."},
+{q:"Important burglary factor EXCEPT?",o:["Type of goods","Location of risk","Number of employees handling cash","Security and alarms"],ans:2,e:"Employees handling cash is not in the underwriting considerations list (Ch8 p.5)."},
+{q:"NOT a peril extendable by additional premium under commercial fire?",o:["Bursting/overflowing water tanks","Theft following a fire","RSMD","Flood"],ans:1,e:"Theft during/after fire is a standard exclusion, not an extension (Ch7 p.7)."},
+{q:"How do insurers incentivise improved physical risks?",o:["Increased sums insured","Premium discounts","Lower excesses","Increased scope"],ans:1,e:"Premium discounts (e.g. FEA discounts under fire tariff) (Ch8 p.2)."},
+{q:"For whom is first loss suitable?",o:["Vintage sports car owner","Employer liability","Large warehouse contents against theft","Office building terrorism cover"],ans:2,e:"First loss suits heavy/bulky property (warehouse contents), hard to remove entirely (Ch7 p.11–12; Ch8 p.5)."},
+{q:"Motor basic premium formula (ABC example)?",o:["RM304.20 + 26.00 × 299","RM277.90 + 26.00 × 299","RM304.20 + 26.00 × 293","RM330.50 + 26.00 × 299"],ans:0,e:"3050cc band rate RM304.20 + RM26 × 299 = RM8,078.20 (Ch8 p.3)."},
+{q:"Fire basic rate for Trade 2124, Construction Class 1A?",o:["0.254%","0.190%","0.411%","0.644%"],ans:1,e:"0.190% for Construction Class 1A (Ch8 p.4)."},
+{q:"Motor e-Cover Note introduced in?",o:["1978","1987","2000","2005"],ans:3,e:"2005 as part of e-Government initiative (Ch8 p.7)."},
+{q:"Which contracts are NOT annual/renewable?",o:["Fire and motor","Contractors' all risks and marine cargo","Burglary and PA","Houseowners/householders"],ans:1,e:"Contractors'/erection all risks and marine cargo are not renewable annually (Ch8 p.8)."},
+/* Ch9 */
+{q:"Purpose of Centralised Database for Motor Repairs Estimation?",o:["Approved panel of repairers","Improve transparency to reduce fraud from collusion between insured and repairer","Increase expediency for minor claims","Estimate repair cost only"],ans:1,e:"2001, MRC-developed; improves transparency and reduces fraud/leakage from collusion (Ch9 pp.7–8)."},
+{q:"Condition giving insurer right to call on other insurers to pay part of a claim?",o:["Arbitration","Contribution","Reasonable precautions","Subrogation"],ans:1,e:"Contribution condition — recovery from other insurers similarly liable (Ch9 p.5)."},
+{q:"Motor accident notification timeline if not physically disabled?",o:["Immediately","Within 7 days","Within 30 days","As soon as reasonably possible"],ans:1,e:"Within 7 days under MTN 9/2007 (Ch9 pp.1–2)."},
+{q:"Who investigates cause, circumstances and quantum of loss?",o:["Loss assessor","Insured","Risk engineer","Loss adjuster"],ans:3,e:"Registered loss adjusters (Ch9 p.3)."},
+{q:"Fire causes $10,000 damage; value at risk $100,000; SI $60,000. Claim under average?",o:["Nothing","$4,000","$6,000","$8,000"],ans:2,e:"(60,000 ÷ 100,000) × 10,000 = $6,000 (Ch9 p.5)."},
+{q:"Which claim does NOT automatically terminate the policy?",o:["PA death claim","Theft under comprehensive motor","Fire damage to a flat unit","Fidelity guarantee claim"],ans:2,e:"Partial property fire doesn't terminate; SI may be reduced/reinstated (Ch9 p.9)."},
+{q:"Role of MIB?",o:["Compensate victims of road accidents caused by uninsured/untraceable drivers","Prosecute uninsured drivers","Track down untraceable drivers","Consider complaints to improve traffic laws"],ans:0,e:"MIB secures compensation for victims where insurance is absent/ineffective (Ch9 pp.5–6)."},
+{q:"Total loss marine claim normally based on?",o:["Market value","Insured value","Replacement value","Replacement less betterment"],ans:1,e:"Insured value of the property (Ch7 p.13 / Ch9 p.4)."},
+{q:"Which is NOT a claim resolution channel?",o:["Litigation","Repudiation","Arbitration","Mediation"],ans:1,e:"Repudiation is a decision to deny liability, not a dispute-resolution channel (Ch9 pp.8–9)."},
+{q:"Under revised KFK, insured not at fault may:",o:["Claim against third party insurer only","Sue third party owner","Claim against own + third party insurer","Claim own damage from own insurer without losing NCD"],ans:3,e:"Revised KFK June 2001 — own damage claim against own insurer, NCD preserved (Ch9 p.7)."},
+{q:"MIB judgment satisfaction timeline?",o:["14 days","21 days","28 days","30 days"],ans:2,e:"28 days after judgment in West Malaysia (Ch9 p.6)."},
+{q:"Claims Guidelines — payment timeline for claims below RM1m?",o:["7 days","14 days","21 days","28 days"],ans:1,e:"14 days for below RM1m (21 days above RM1m; 7 days reimbursable) (Ch9 p.9)."},
+{q:"Four grounds for repudiation include all EXCEPT:",o:["Loss not caused by insured peril","Not included in scope of cover","Policy void due to fundamental breach","Delay in claim notification beyond 7 days"],ans:3,e:"The four listed grounds do not include notification delay as a stand-alone repudiation ground (Ch9 p.4)."}
 ];
 
-/* ---------- QUIZ LOGIC ---------- */
 let score=0,answered=0;
 const quizContainer=document.getElementById('quizContainer');
 function renderQuiz(){
@@ -731,12 +824,12 @@ function renderQuiz(){
       const b=document.createElement('button');
       b.className='opt';b.textContent=opt;
       b.onclick=()=>{
-        if(box.dataset.done) return;
+        if(box.dataset.done)return;
         box.dataset.done='1';answered++;
         const opts=box.querySelectorAll('.opt');
         opts.forEach(o=>o.disabled=true);
         opts[item.ans].classList.add('correct');
-        if(oi!==item.ans) b.classList.add('wrong'); else score++;
+        if(oi!==item.ans)b.classList.add('wrong');else score++;
         const ex=box.querySelector('.explain');
         ex.classList.add('show');ex.textContent='Explanation: '+item.e;
         document.getElementById('quizScore').textContent=`Score: ${score} / ${answered} answered (${QUIZ.length} total)`;
